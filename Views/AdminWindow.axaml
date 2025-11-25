@@ -4,69 +4,124 @@
         xmlns:models="clr-namespace:MyApp.Models"
         x:Class="MyApp.Views.AdminWindow"
         Title="Администратор"
-        Width="900" Height="650">
+        Width="900" Height="650"
+        Background="#F5F5F7">
 
-    <TabControl>
-        <TabItem Header="Сотрудники">
-            <StackPanel Spacing="10" Margin="10">
-                <Button Content="Добавить сотрудника" Click="AddEmployee_Click" />
-                <ListBox x:Name="EmployeesListBox" Height="300" />
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Button Content="Просмотр/Редактирование" Click="ViewEmployee_Click" />
-                    <Button Content="Уволить" Click="FireEmployee_Click" Background="#FF3B30" Foreground="White" />
-                </StackPanel>
+    <TabControl Margin="12" Background="White" BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="14" Padding="12">
+
+       <TabItem Header="Сотрудники" Background="White" Padding="12">
+    <Grid Margin="12" ColumnDefinitions="*,*" ColumnSpacing="24">
+        
+        <!-- Активные сотрудники (левая колонка) -->
+        <StackPanel Grid.Column="0" Spacing="14">
+            <StackPanel Orientation="Horizontal" Spacing="14">
+                <Button Content="Добавить сотрудника" 
+                        Background="#2980B9" Foreground="White" FontWeight="Bold" Height="42" 
+                        CornerRadius="8" Click="AddEmployee_Click" Width="180"/>
+                <Button Content="Заблокировать" 
+                        Background="#FF3B30" Foreground="White" FontWeight="Bold" Height="42" CornerRadius="8" Click="FireEmployee_Click" Width="140"/>
             </StackPanel>
-        </TabItem>
+            <TextBlock Text="Активные сотрудники" FontWeight="Bold" FontSize="16" Foreground="#333" Margin="0,0,0,8"/>
+            <ListBox x:Name="EmployeesListBox" Height="320" BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="8" Background="#FAFAFA">
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type models:User}">
+                        <Border BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="8" Padding="14" Margin="4" Background="White">
+                            <StackPanel>
+                                <TextBlock Text="{Binding FullName}" FontWeight="Bold" FontSize="16" Foreground="#222"/>
+                                <TextBlock Text="{Binding Role}" Foreground="#555" FontSize="14" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Button Content="Просмотр/Редактирование" 
+                    Background="#3498DB" Foreground="White" FontWeight="SemiBold" Height="40" CornerRadius="8" 
+                    Click="ViewEmployee_Click" HorizontalAlignment="Right" Width="220"/>
+        </StackPanel>
 
-        <TabItem Header="Смены">
-            <StackPanel Spacing="10" Margin="10">
-                <Button Content="Создать смены на 5 дней" Click="CreateShiftsForWeek_Click" />
-                <ListBox x:Name="ShiftsListBox" Height="300">
+        <!-- Заблокированные сотрудники (правая колонка) -->
+        <StackPanel Grid.Column="1" Spacing="14">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="Заблокированные сотрудники" FontWeight="Bold" FontSize="16" Foreground="#CC0000" VerticalAlignment="Center"/>
+                <TextBlock x:Name="BlockedCountText" Text="(0)" Foreground="#FF3B30" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ListBox x:Name="BlockedEmployeesListBox" Height="320" BorderBrush="#FF3B30" BorderThickness="2" CornerRadius="8" Background="#FFF5F5">
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type models:User}">
+                        <Border BorderBrush="#FF3B30" BorderThickness="1" CornerRadius="8" Padding="14" Margin="4" Background="#FEF2F2">
+                            <StackPanel>
+                                <TextBlock Text="{Binding FullName}" FontWeight="Bold" FontSize="16" Foreground="#CC0000"/>
+                                <TextBlock Text="{Binding Role}" Foreground="#999" FontSize="14" Margin="0,2,0,0"/>
+                                <TextBlock Text="Статус: Заблокирован" Foreground="#FF3B30" FontSize="12" FontStyle="Italic" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Button Content="Разблокировать выбранного" 
+                    Background="#27AE60" Foreground="White" FontWeight="Bold" Height="42" CornerRadius="8" 
+                    Click="UnblockEmployee_Click" Width="200"/>
+        </StackPanel>
+    </Grid>
+</TabItem>
+
+        <TabItem Header="Смены" Background="White" Padding="12">
+            <StackPanel Spacing="14" Margin="12">
+                <Button Content="Создать смены на 5 дней" 
+                        Background="#2980B9" Foreground="White" FontWeight="Bold" Height="42" 
+                        CornerRadius="8" Click="CreateShiftsForWeek_Click" Width="230"/>
+                <ListBox x:Name="ShiftsListBox" Height="320" BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="8" Background="#FAFAFA">
                     <ListBox.ItemTemplate>
                         <DataTemplate DataType="{x:Type views:ShiftDisplayItem}">
-                            <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Padding="10" Margin="2">
+                            <Border BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="8" Padding="14" Margin="4" Background="White">
                                 <StackPanel>
-                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" />
-                                    <TextBlock Text="{Binding Date, StringFormat='Дата: {0:dd.MM.yyyy}'}" />
-                                    <TextBlock Text="{Binding EmployeeCount, StringFormat='Сотрудников: {0}/7'}" />
-                                    <TextBlock Text="{Binding Status}" Foreground="{Binding StatusColor}" />
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16" Foreground="#222"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="12" Margin="6,4,0,0">
+                                        <TextBlock Text="{Binding Date, StringFormat='Дата: {0:dd.MM.yyyy}'}" Foreground="#555"/>
+                                        <TextBlock Text="{Binding EmployeeCount, StringFormat='Сотрудников: {0}/7'}" Foreground="#555"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Status}" Foreground="{Binding StatusColor}" FontWeight="SemiBold" Margin="0,6,0,0"/>
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Button Content="Назначить в смену" Click="AssignToShift_Click" />
-                    <Button Content="Сотрудники в смене" Click="ViewShiftEmployees_Click" />
-                    <Button Content="Удалить из смены" Click="RemoveFromShift_Click" Background="#FF3B30" Foreground="White" />
-                    <Button Content="Удалить смену" Click="DeleteShift_Click" Background="#FF3B30" Foreground="White" />
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,10,0,0" HorizontalAlignment="Left">
+                    <Button Content="Назначить в смену" 
+                            Background="#3498DB" Foreground="White" FontWeight="SemiBold" Height="40" CornerRadius="8" Click="AssignToShift_Click" Width="160"/>
+                    <Button Content="Сотрудники в смене" 
+                            Background="#3498DB" Foreground="White" FontWeight="SemiBold" Height="40" CornerRadius="8" Click="ViewShiftEmployees_Click" Width="160"/>
+                    <Button Content="Удалить из смены" 
+                            Background="#FF3B30" Foreground="White" FontWeight="Bold" Height="40" CornerRadius="8" Click="RemoveFromShift_Click" Width="150"/>
+                    <Button Content="Удалить смену" 
+                            Background="#FF3B30" Foreground="White" FontWeight="Bold" Height="40" CornerRadius="8" Click="DeleteShift_Click" Width="150"/>
                 </StackPanel>
             </StackPanel>
         </TabItem>
 
-        <TabItem Header="Назначение столиков">
-            <StackPanel Spacing="10" Margin="10">
-                <Grid ColumnDefinitions="*,*">
-                    <StackPanel Margin="0,0,5,0">
-                        <TextBlock Text="Выберите смену:" FontWeight="SemiBold"/>
-                        <ListBox x:Name="TableAssignmentShiftsListBox" Height="120">
+        <TabItem Header="Назначение столиков" Background="White" Padding="12">
+            <StackPanel Spacing="14" Margin="12">
+                <Grid ColumnDefinitions="3*, 2*">
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Выберите смену:" FontWeight="SemiBold" FontSize="15" Foreground="#333"/>
+                        <ListBox x:Name="TableAssignmentShiftsListBox" Height="130" BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="8" Background="#FAFAFA" Margin="0,8,0,0">
                             <ListBox.ItemTemplate>
                                 <DataTemplate DataType="{x:Type views:ShiftDisplayItem}">
-                                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Padding="8" Margin="2">
-                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                    <Border BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="8" Padding="10" Margin="2" Background="White">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#222"/>
                                     </Border>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
                     </StackPanel>
-                    
-                    <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                        <TextBlock Text="Выберите официанта:" FontWeight="SemiBold"/>
-                        <ListBox x:Name="TableAssignmentWaitersListBox" Height="120">
+
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="Выберите официанта:" FontWeight="SemiBold" FontSize="15" Foreground="#333"/>
+                        <ListBox x:Name="TableAssignmentWaitersListBox" Height="130" BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="8" Background="#FAFAFA" Margin="0,8,0,0">
                             <ListBox.ItemTemplate>
                                 <DataTemplate DataType="{x:Type models:User}">
-                                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Padding="8" Margin="2">
-                                        <TextBlock Text="{Binding FullName}" FontWeight="SemiBold"/>
+                                    <Border BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="8" Padding="10" Margin="2" Background="White">
+                                        <TextBlock Text="{Binding FullName}" FontWeight="SemiBold" Foreground="#222"/>
                                     </Border>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
@@ -74,25 +129,25 @@
                     </StackPanel>
                 </Grid>
 
-                <!-- ИСПРАВЛЕННЫЙ БЛОК ДЛЯ ВЫБОРА СТОЛИКА -->
-                <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="5" Padding="15" Background="#F8F9FA">
+                <Border BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="12" Padding="22" Background="#F7F8FA" Margin="0,14,0,14">
                     <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
-                        <StackPanel Grid.Column="0" Margin="0,0,15,0">
-                            <TextBlock Text="Номер столика:" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                            <NumericUpDown x:Name="TableNumberBox" Minimum="1" Maximum="50" Value="1" Width="100" 
-                                          FontSize="14" FontWeight="Bold" HorizontalAlignment="Left"/>
+                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                            <TextBlock Text="Номер столика:" FontWeight="SemiBold" FontSize="14" Foreground="#555" Margin="0,0,0,7"/>
+                            <NumericUpDown x:Name="TableNumberBox" Minimum="1" Maximum="50" Value="1" Width="110" 
+                                          FontSize="17" FontWeight="Bold" HorizontalAlignment="Left" Background="White" BorderBrush="#C1C1C8" BorderThickness="1" CornerRadius="10"/>
                         </StackPanel>
-                        
+
                         <Button Grid.Column="1" 
                                 Content="Назначить столик" 
                                 Click="AssignTable_Click"
-                                Background="#1976D2"
+                                Background="#2980B9"
                                 Foreground="White"
                                 FontWeight="Bold"
-                                Height="40"
-                                Width="180"
-                                Margin="10,0"
-                                HorizontalAlignment="Center"/>
+                                Height="44"
+                                Width="200"
+                                HorizontalAlignment="Center"
+                                CornerRadius="10"
+                                Margin="0,6"/>
                         
                         <Button Grid.Column="2" 
                                 Content="Снять назначение" 
@@ -100,47 +155,56 @@
                                 Background="#FF3B30"
                                 Foreground="White"
                                 FontWeight="Bold"
-                                Height="40"
-                                Width="180"
-                                Margin="10,0,0,0"
-                                HorizontalAlignment="Right"/>
+                                Height="44"
+                                Width="200"
+                                HorizontalAlignment="Right"
+                                CornerRadius="10"
+                                Margin="12,6,0,6"/>
                     </Grid>
                 </Border>
 
-                <TextBlock Text="Текущие назначения столиков:" FontWeight="SemiBold" FontSize="16"/>
-                <ListBox x:Name="TableAssignmentsListBox" Height="200">
+                <TextBlock Text="Текущие назначения столиков:" FontWeight="SemiBold" FontSize="16" Foreground="#222" Margin="0,8,0,8"/>
+                <ListBox x:Name="TableAssignmentsListBox" Height="210" BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="10" Background="#FAFAFA">
                     <ListBox.ItemTemplate>
                         <DataTemplate DataType="{x:Type models:TableAssignment}">
-                            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="5" Padding="10" Margin="2" Background="#FAFAFA">
-                                <Grid ColumnDefinitions="80,*,150">
+                            <Border BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="10" Padding="12" Margin="6" Background="White">
+                                <Grid ColumnDefinitions="78,*,160" VerticalAlignment="Center">
                                     <TextBlock Grid.Column="0" 
                                                Text="{Binding TableNumber, StringFormat=Стол {0}}"
                                                FontWeight="Bold"
-                                               FontSize="14"/>
+                                               FontSize="16"
+                                               Foreground="#333"/>
                                     <TextBlock Grid.Column="1" 
                                                Text="{Binding WaiterName}"
-                                               FontWeight="SemiBold"/>
+                                               FontWeight="SemiBold"
+                                               FontSize="15"
+                                               Foreground="#444"/>
                                     <TextBlock Grid.Column="2" 
                                                Text="{Binding AssignedAt, StringFormat='Назначен: {0:HH:mm}'}"
                                                Foreground="#666"
-                                               HorizontalAlignment="Right"/>
+                                               HorizontalAlignment="Right"
+                                               FontSize="14"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
                 
-                <TextBlock x:Name="TableAssignmentInfoText" Text="Выберите смену и официанта для назначения столиков."/>
+                <TextBlock x:Name="TableAssignmentInfoText" 
+                           Text="Выберите смену и официанта для назначения столиков." 
+                           Foreground="#666"
+                           FontStyle="Italic"
+                           Margin="12,12,0,0"/>
             </StackPanel>
         </TabItem>
 
-        <TabItem Header="Заказы">
-            <StackPanel Spacing="10" Margin="10">
-                <ListBox x:Name="OrdersListBox" Height="380">
+        <TabItem Header="Заказы" Background="White" Padding="12">
+            <StackPanel Spacing="14" Margin="12">
+                <ListBox x:Name="OrdersListBox" Height="400" BorderBrush="#D1D1D6" BorderThickness="1" CornerRadius="10" Background="#FAFAFA">
                     <ListBox.ItemTemplate>
                         <DataTemplate DataType="{x:Type models:Order}">
-                            <Border Background="#FAFAFA" Padding="12,10" Margin="2" CornerRadius="6">
-                                <TextBlock FontSize="15" FontWeight="Medium">
+                            <Border Background="White" Padding="16" Margin="6" CornerRadius="12" BorderBrush="#D1D1D6" BorderThickness="1">
+                                <TextBlock FontSize="17" FontWeight="Medium" Foreground="#222">
                                     <Run Text="Стол "/>
                                     <Run Text="{Binding TableNumber}" FontWeight="Bold"/>
                                     <Run Text=" • "/>
@@ -152,15 +216,40 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <Button Content="Редактировать заказ" Click="EditOrder_Click" />
+                <Button Content="Редактировать заказ" 
+                        Background="#2980B9" 
+                        Foreground="White" 
+                        FontWeight="Bold" 
+                        Height="44" 
+                        CornerRadius="10" 
+                        Margin="0,14,0,0"
+                        Click="EditOrder_Click" 
+                        HorizontalAlignment="Right"
+                        Width="200"/>
             </StackPanel>
         </TabItem>
 
-        <TabItem Header="Отчёты">
-            <StackPanel Spacing="10" Margin="10">
-                <Button Content="Отчёт по заказам (PDF)" Click="GenerateOrdersReportPdf_Click" />
-                <Button Content="Отчёт по выручке (XLSX)" Click="GenerateRevenueReportXlsx_Click" />
+        <TabItem Header="Отчёты" Background="White" Padding="12">
+            <StackPanel Spacing="14" Margin="12" HorizontalAlignment="Left">
+                <Button Content="Отчёт по заказам (PDF)" 
+                        Background="#2980B9" 
+                        Foreground="White" 
+                        FontWeight="Bold" 
+                        Height="42" 
+                        CornerRadius="10" 
+                        Click="GenerateOrdersReportPdf_Click" 
+                        Width="220"/>
+                <Button Content="Отчёт по выручке (XLSX)" 
+                        Background="#2980B9" 
+                        Foreground="White" 
+                        FontWeight="Bold" 
+                        Height="42" 
+                        CornerRadius="10" 
+                        Click="GenerateRevenueReportXlsx_Click" 
+                        Width="220"
+                        Margin="0,12,0,0"/>
             </StackPanel>
         </TabItem>
+
     </TabControl>
 </Window>

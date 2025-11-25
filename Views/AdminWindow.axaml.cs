@@ -28,6 +28,7 @@ namespace MyApp.Views
     {
         private readonly User _currentUser;
         private readonly AvaloniaList<User> _employees = new();
+        private readonly AvaloniaList<User> _blockedEmployees = new();
         private readonly AvaloniaList<ShiftDisplayItem> _shiftDisplayItems = new();
         private readonly AvaloniaList<Order> _orders = new();
         private readonly AvaloniaList<TableAssignment> _tableAssignments = new();
@@ -38,6 +39,7 @@ namespace MyApp.Views
             _currentUser = user;
 
             EmployeesListBox.ItemsSource = _employees;
+            BlockedEmployeesListBox.ItemsSource = _blockedEmployees;
             ShiftsListBox.ItemsSource = _shiftDisplayItems;
             OrdersListBox.ItemsSource = _orders;
             TableAssignmentsListBox.ItemsSource = _tableAssignments;
@@ -54,19 +56,26 @@ namespace MyApp.Views
                 await Task.Run(async () =>
                 {
                     using var db = new AppDbContext();
-                    var users = await db.Users.Where(u => !u.IsFired).ToListAsync();
+                    var activeUsers = await db.Users.Where(u => !u.IsFired).ToListAsync();
+                    var blockedUsers = await db.Users.Where(u => u.IsFired).OrderByDescending(u => u.Id).ToListAsync(); // Без UpdatedAt
                     var orders = await db.Orders.ToListAsync();
                     var shifts = await db.GlobalShifts.ToListAsync();
 
                     await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
                     {
                         _employees.Clear();
-                        _employees.AddRange(users);
+                        _employees.AddRange(activeUsers);
+                
+                        _blockedEmployees.Clear();
+                        _blockedEmployees.AddRange(blockedUsers);
+                
+                        BlockedCountText.Text = $"({blockedUsers.Count})";
+                
                         _orders.Clear();
                         _orders.AddRange(orders);
                         _shiftDisplayItems.Clear();
                         _shiftDisplayItems.AddRange(shifts.Select(s => new ShiftDisplayItem(s)));
-                        
+                
                         TableAssignmentShiftsListBox.ItemsSource = _shiftDisplayItems;
                     });
                 });
@@ -76,6 +85,35 @@ namespace MyApp.Views
                 await ShowMessageAsync($"Ошибка загрузки данных: {ex.Message}");
             }
         }
+        private async void UnblockEmployee_Click(object? sender, RoutedEventArgs e)
+        {
+            if (BlockedEmployeesListBox.SelectedItem is not User selectedUser)
+            {
+                await ShowMessageAsync("Выберите сотрудника для разблокировки.");
+                return;
+            }
+    
+            bool confirm = await ShowConfirmationDialogAsync(
+                $"Разблокировать «{selectedUser.FullName}» ({selectedUser.Role})?",
+                "Подтверждение разблокировки");
+
+            if (!confirm) return;
+
+            try
+            {
+                selectedUser.IsFired = false;
+                using var db = new AppDbContext();
+                db.Users.Update(selectedUser);
+                await db.SaveChangesAsync();
+                await LoadDataAsync();
+                await ShowMessageAsync($"Сотрудник {selectedUser.FullName} разблокирован.");
+            }
+            catch (Exception ex)
+            {
+                await ShowMessageAsync($"Ошибка: {ex.Message}");
+            }
+        }
+        
 
         private async void AddEmployee_Click(object? sender, RoutedEventArgs e)
         {
@@ -102,34 +140,34 @@ namespace MyApp.Views
         {
             if (EmployeesListBox.SelectedItem is not User selectedUser)
             {
-                await ShowMessageAsync("Выберите сотрудника для увольнения.");
+                await ShowMessageAsync("Выберите сотрудника для блокировки.");
                 return;
             }
             
             if (selectedUser.Id == _currentUser.Id)
             {
-                await ShowMessageAsync("Вы не можете уволить самого себя.");
+                await ShowMessageAsync("Вы не можете заблокировать самого себя.");
                 return;
             }
             
             if (selectedUser.Role == "Admin")
             {
-                await ShowMessageAsync("Нельзя уволить администратора. Сначала смените ему роль на Waiter или Cook.");
+                await ShowMessageAsync("Нельзя заблокировать администратора.");
                 return;
             }
             
             bool confirm1 = await ShowConfirmationDialogAsync(
-                $"Вы действительно хотите уволить сотрудника «{selectedUser.FullName}» ({selectedUser.Role})?",
-                "Подтверждение увольнения - Шаг 1/2");
+                $"Вы действительно хотите заблокировать сотрудника «{selectedUser.FullName}» ({selectedUser.Role})?",
+                "Подтверждение");
 
             if (!confirm1) return;
 
             bool confirm2 = await ShowConfirmationDialogAsync(
-                $"🔴 ВНИМАНИЕ: ЭТО ДЕЙСТВИЕ НЕОБРАТИМО! 🔴\n\n" +
-                $"Вы увольняете: {selectedUser.FullName}\n" +
+                $"\n\n" +
+                $"Вы блокируете: {selectedUser.FullName}\n" +
                 $"Должность: {selectedUser.Role}\n\n" +
-                $"Это действие нельзя отменить. Продолжить?",
-                "ФИНАЛЬНОЕ ПОДТВЕРЖДЕНИЕ УВОЛЬНЕНИЯ");
+                $"Продолжить?",
+                "ФИНАЛЬНОЕ ПОДТВЕРЖДЕНИЕ БЛОКИРОВКИ");
 
             if (!confirm2) return;
 
@@ -140,13 +178,14 @@ namespace MyApp.Views
                 db.Users.Update(selectedUser);
                 await db.SaveChangesAsync();
                 await LoadDataAsync();
-                await ShowMessageAsync($"Сотрудник {selectedUser.FullName} успешно уволен.");
+                await ShowMessageAsync($"Сотрудник {selectedUser.FullName} успешно заблокирован.");
             }
             catch (Exception ex)
             {
-                await ShowMessageAsync($"Ошибка при увольнении: {ex.Message}");
+                await ShowMessageAsync($"Ошибка при блокировке: {ex.Message}");
             }
         }
+        
 
         private async void CreateShiftsForWeek_Click(object? sender, RoutedEventArgs e)
         {
@@ -256,7 +295,7 @@ namespace MyApp.Views
 
                 if (shift.EmployeeIds.Count >= 7)
                 {
-                    await ShowMessageAsync("Максимум 7 сотрудников в смене.");
+                    await ShowMessageAsync("Достигнуто максимальное число работников");
                     return;
                 }
                 
@@ -268,7 +307,7 @@ namespace MyApp.Views
                 string message = $"Сотрудник {selectedUser.FullName} назначен на смену «{shift.Name}».";
                 if (shift.EmployeeIds.Count < 4)
                 {
-                    message += $"\n\n⚠️ Внимание: в смене всего {shift.EmployeeIds.Count} сотрудников. Минимум 4 сотрудника рекомендуется для нормальной работы.";
+                    message += $"\n\nВнимание: в смене меньше 4 сотрудников, всего {shift.EmployeeIds.Count} сотрудников.";
                 }
         
                 await ShowMessageAsync(message);
@@ -283,13 +322,13 @@ namespace MyApp.Views
         {
             if (ShiftsListBox.SelectedItem is not ShiftDisplayItem selectedShiftItem)
             {
-                await ShowMessageAsync("Выберите смену для удаления сотрудника.");
+                await ShowMessageAsync("Выберите смену, с которой хотите снять сотрудника.");
                 return;
             }
 
             if (EmployeesListBox.SelectedItem is not User selectedUser)
             {
-                await ShowMessageAsync("Выберите сотрудника для удаления из смены.");
+                await ShowMessageAsync("Выберите сотрудника для снятия со смены.");
                 return;
             }
 
@@ -306,10 +345,10 @@ namespace MyApp.Views
                 }
                 
                 bool confirm = await ShowConfirmationDialogAsync(
-                    $"Вы действительно хотите удалить сотрудника {selectedUser.FullName} из смены «{shift.Name}»?\n\n" +
+                    $"Вы действительно хотите снять сотрудника {selectedUser.FullName} со смены «{shift.Name}»?\n\n" +
                     $"Дата смены: {shift.Date:dd.MM.yyyy}\n" +
-                    $"После удаления в смене останется {shift.EmployeeIds.Count - 1} сотрудников.",
-                    "Подтверждение удаления из смены");
+                    $"После снятия в смене останется {shift.EmployeeIds.Count - 1} сотрудников.",
+                    "Подтверждение снятия со смены");
 
                 if (!confirm) return;
                 
@@ -318,11 +357,11 @@ namespace MyApp.Views
                 await db.SaveChangesAsync();
                 await LoadDataAsync();
                 
-                await ShowMessageAsync($"Сотрудник {selectedUser.FullName} успешно удалён из смены «{shift.Name}».");
+                await ShowMessageAsync($"Сотрудник {selectedUser.FullName} успешно снят со смены «{shift.Name}».");
             }
             catch (Exception ex)
             {
-                await ShowMessageAsync($"Ошибка при удалении сотрудника из смены: {ex.Message}");
+                await ShowMessageAsync($"Ошибка при снятии сотрудника со смены: {ex.Message}");
             }
         }
 
@@ -522,7 +561,7 @@ private async void GenerateOrdersReportPdf_Click(object? sender, RoutedEventArgs
         await ShowMessageAsync($"Ошибка при создании PDF: {ex.Message}\n\nДетали: {ex.InnerException?.Message}");
     }
 }
-        private async void GenerateRevenueReportXlsx_Click(object? sender, RoutedEventArgs e)
+       private async void GenerateRevenueReportXlsx_Click(object? sender, RoutedEventArgs e)
 {
     try
     {
@@ -532,7 +571,10 @@ private async void GenerateOrdersReportPdf_Click(object? sender, RoutedEventArgs
             Title = "Сохранить отчёт по выручке",
             SuggestedFileName = $"Выручка_{DateTime.Now:dd-MM-yyyy}.xlsx",
             DefaultExtension = "xlsx",
-            FileTypeChoices = new[] { new FilePickerFileType("Excel") { Patterns = new[] { "*.xlsx" } } }
+            FileTypeChoices = new[]
+            {
+                new FilePickerFileType("Excel") { Patterns = new[] { "*.xlsx" } }
+            }
         });
 
         if (file == null) return;
@@ -548,25 +590,56 @@ private async void GenerateOrdersReportPdf_Click(object? sender, RoutedEventArgs
         using var workbook = new ClosedXML.Excel.XLWorkbook();
         var ws = workbook.Worksheets.Add("Выручка");
 
+        // Общий стиль листа
+        ws.Style.Font.FontName = "Calibri";
+        ws.Style.Font.FontSize = 11;
+
+        // Шапка
         ws.Cell(1, 1).Value = "ОТЧЁТ ПО ВЫРУЧКЕ";
-        ws.Cell(1, 1).Style.Font.Bold = true;
-        ws.Cell(1, 1).Style.Font.FontSize = 16;
+        ws.Range(1, 1, 1, 5).Merge();
+        ws.Cell(1, 1).Style
+            .Font.SetBold()
+            .Font.SetFontSize(18)
+            .Alignment.SetHorizontal(ClosedXML.Excel.XLAlignmentHorizontalValues.Center)
+            .Alignment.SetVertical(ClosedXML.Excel.XLAlignmentVerticalValues.Center);
+        ws.Row(1).Height = 28;
 
-        ws.Cell(2, 1).Value = $"Период: все заказы";
-        ws.Cell(3, 1).Value = $"Дата формирования: {DateTime.Now:dd.MM.yyyy HH:mm}";
-        ws.Cell(4, 1).Value = $"Всего оплаченных заказов: {paidOrders.Count}";
-        ws.Cell(5, 1).Value = $"ИТОГОВАЯ ВЫРУЧКА: {totalRevenue:0.00} ₽";
-        ws.Cell(5, 1).Style.Font.Bold = true;
-        ws.Cell(5, 1).Style.Font.FontSize = 14;
-        ws.Cell(5, 1).Style.Font.FontColor = ClosedXML.Excel.XLColor.Green;
+        // Инфо-блок
+        ws.Cell(3, 1).Value = $"Период: все заказы";
+        ws.Cell(4, 1).Value = $"Дата формирования: {DateTime.Now:dd.MM.yyyy HH:mm}";
+        ws.Cell(5, 1).Value = $"Оплаченные заказы: {paidOrders.Count}";
+        ws.Cell(6, 1).Value = $"Общая выручка: {totalRevenue:0.00} ₽";
 
-        ws.Cell(7, 1).Value = "№";
-        ws.Cell(7, 2).Value = "Стол";
-        ws.Cell(7, 3).Value = "Гостей";
-        ws.Cell(7, 4).Value = "Сумма";
-        ws.Cell(7, 5).Value = "Оплачен";
+        ws.Range(3, 1, 6, 5).Style.Fill.SetBackgroundColor(ClosedXML.Excel.XLColor.FromHtml("#F4F6F8"));
+        ws.Range(3, 1, 6, 5).Style.Border.SetOutsideBorder(ClosedXML.Excel.XLBorderStyleValues.Thin);
+        ws.Range(3, 1, 6, 5).Style.Border.SetInsideBorder(ClosedXML.Excel.XLBorderStyleValues.Dotted);
 
-        var row = 8;
+        ws.Cell(6, 1).Style
+            .Font.SetBold()
+            .Font.SetFontSize(13)
+            .Font.SetFontColor(ClosedXML.Excel.XLColor.Redwood);
+
+        // Отступ перед таблицей
+        int headerRow = 8;
+
+        // Заголовки таблицы
+        ws.Cell(headerRow, 1).Value = "№";
+        ws.Cell(headerRow, 2).Value = "Стол";
+        ws.Cell(headerRow, 3).Value = "Гостей";
+        ws.Cell(headerRow, 4).Value = "Сумма";
+        ws.Cell(headerRow, 5).Value = "Оплачен";
+
+        var headerRange = ws.Range(headerRow, 1, headerRow, 5);
+        headerRange.Style
+            .Font.SetBold()
+            .Font.SetFontColor(ClosedXML.Excel.XLColor.White)
+            .Fill.SetBackgroundColor(ClosedXML.Excel.XLColor.FromHtml("#2980B9"))
+            .Alignment.SetHorizontal(ClosedXML.Excel.XLAlignmentHorizontalValues.Center);
+        headerRange.Style.Border.SetOutsideBorder(ClosedXML.Excel.XLBorderStyleValues.Thin);
+        headerRange.Style.Border.SetInsideBorder(ClosedXML.Excel.XLBorderStyleValues.Thin);
+
+        // Данные
+        int row = headerRow + 1;
         int num = 1;
         foreach (var o in paidOrders)
         {
@@ -576,10 +649,31 @@ private async void GenerateOrdersReportPdf_Click(object? sender, RoutedEventArgs
             ws.Cell(row, 4).Value = o.TotalAmount;
             ws.Cell(row, 4).Style.NumberFormat.Format = "#,##0.00 ₽";
             ws.Cell(row, 5).Value = o.PaidAt?.ToString("dd.MM.yyyy HH:mm") ?? "Неизвестно";
+
+            // Зебра-строки
+            if ((row - headerRow) % 2 == 1)
+            {
+                ws.Range(row, 1, row, 5)
+                  .Style.Fill.SetBackgroundColor(ClosedXML.Excel.XLColor.FromHtml("#FAFBFC"));
+            }
+
             row++;
         }
 
-        ws.Columns().AdjustToContents();
+        // Границы таблицы
+        if (row > headerRow + 1)
+        {
+            var tableRange = ws.Range(headerRow, 1, row - 1, 5);
+            tableRange.Style.Border.SetOutsideBorder(ClosedXML.Excel.XLBorderStyleValues.Thin);
+            tableRange.Style.Border.SetInsideBorder(ClosedXML.Excel.XLBorderStyleValues.Dotted);
+        }
+
+        // Автоширина
+        ws.Columns(1, 5).AdjustToContents();
+
+        // Немного отступов по сторонам
+        ws.Columns(1, 5).Style.Alignment.SetVertical(ClosedXML.Excel.XLAlignmentVerticalValues.Center);
+        ws.Rows().Style.Alignment.SetHorizontal(ClosedXML.Excel.XLAlignmentHorizontalValues.Left);
 
         workbook.SaveAs(file.Path.LocalPath);
 

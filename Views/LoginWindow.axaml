@@ -7,79 +7,88 @@
         CanResize="False"
         WindowStartupLocation="CenterScreen"
         RequestedThemeVariant="Light"
-        Background="#F2F2F5"
+        Background="#EDEDED"
         Title="Авторизация">
 
     <Grid>
-        <!-- Увеличенная центральная карточка -->
+        <!-- Central card with subtle shadow -->
         <Border Width="500"
                 Padding="40"
                 CornerRadius="20"
                 Background="White"
-                BorderBrush="#E6E6E6"
+                BorderBrush="#CCCCCC"
                 BorderThickness="1"
                 HorizontalAlignment="Center"
-                VerticalAlignment="Center">
+                VerticalAlignment="Center"
+                Effect="{DynamicResource ShadowEffect}">
 
-            <StackPanel Spacing="18">
+            <StackPanel Spacing="20">
 
                 <TextBlock Text="Добро пожаловать"
                            FontSize="28"
                            HorizontalAlignment="Center"
                            FontWeight="SemiBold"
-                           Foreground="#333"
+                           Foreground="#222222"
                            Margin="0 0 0 10"/>
 
-                <!-- Логин -->
+                <!-- Username -->
                 <StackPanel Spacing="6">
                     <TextBlock Text="Логин"
-                               Foreground="#555"
+                               Foreground="#444444"
                                FontSize="14"/>
                     <TextBox x:Name="UsernameTextBox"
                              MinHeight="44"
-                             Margin="0"
-                             Background="#FAFAFA"
-                             BorderBrush="#D9D9D9"
-                             BorderThickness="1"
-                             CornerRadius="8"
+                             Background="#FFFFFF"
+                             BorderBrush="#3498DB"
+                             BorderThickness="2"
+                             CornerRadius="10"
                              Watermark="Введите логин"
-                             Padding="12,0"
-                             VerticalContentAlignment="Center"/>
+                             Padding="14,0"
+                             VerticalContentAlignment="Center"
+                             FontSize="16"
+                             FontWeight="Normal"/>
                 </StackPanel>
 
-                <!-- Пароль -->
+                <!-- Password -->
                 <StackPanel Spacing="6">
                     <TextBlock Text="Пароль"
-                               Foreground="#555"
+                               Foreground="#444444"
                                FontSize="14"/>
                     <TextBox x:Name="PasswordTextBox"
                              MinHeight="44"
-                             Margin="0"
-                             Background="#FAFAFA"
-                             BorderBrush="#D9D9D9"
-                             BorderThickness="1"
-                             CornerRadius="8"
+                             Background="#FFFFFF"
+                             BorderBrush="#3498DB"
+                             BorderThickness="2"
+                             CornerRadius="10"
                              PasswordChar="•"
                              Watermark="Введите пароль"
-                             Padding="12,0"
-                             VerticalContentAlignment="Center"/>
+                             Padding="14,0"
+                             VerticalContentAlignment="Center"
+                             FontSize="16"
+                             FontWeight="Normal"/>
                 </StackPanel>
 
                 <Button Content="Войти"
                         Height="52"
-                        Margin="0,6,0,0"
-                        FontSize="22"                 
-                        FontWeight="Bold"            
+                        Margin="0,10,0,0"
+                        FontSize="22"
+                        FontWeight="Bold"
                         Foreground="White"
-                        Background="#4CAF50"
+                        Background="#2980B9"
                         HorizontalAlignment="Stretch"
-                        CornerRadius="10"
+                        CornerRadius="12"
                         Click="LoginButton_Click">
                     <Button.HorizontalContentAlignment>Center</Button.HorizontalContentAlignment>
-                    <Button.VerticalContentAlignment>Center</Button.VerticalContentAlignment> <!-- центрирование по вертикали -->
+                    <Button.VerticalContentAlignment>Center</Button.VerticalContentAlignment>
                 </Button>
 
             </StackPanel>
         </Border>
     </Grid>
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="ShadowEffect"
+                          Color="#22000000"
+                          BlurRadius="15"/>
+    </Window.Resources>
 </Window>
