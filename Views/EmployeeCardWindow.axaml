@@ -4,7 +4,7 @@
         Title="Карточка сотрудника"
         WindowState="Maximized"
         WindowStartupLocation="CenterOwner"
-        Background="#F2F2F5">
+        Background="#FFE4A3">
 
     <!-- Стили внутри окна -->
     <Window.Styles>
@@ -43,50 +43,54 @@
                    FontSize="22" FontWeight="Bold"
                    HorizontalAlignment="Center"
                    Margin="0 0 0 15"
-                   Foreground="#333"/>
+                   Foreground="#6B0403"/>
 
         <!-- Основная информация -->
         <TextBlock Grid.Row="1"
                    Text="Основная информация"
                    FontWeight="SemiBold"
                    FontSize="16"
-                   Foreground="#666"
+                   Foreground="#35523E"
                    Margin="0 0 0 10"/>
 
         <!-- Full name -->
         <StackPanel Grid.Row="2" Spacing="4" Margin="0 0 0 12">
-            <TextBlock Text="Полное имя:" FontWeight="SemiBold" FontSize="14" Foreground="#555"/>
+            <TextBlock Text="Полное имя:" FontWeight="SemiBold" FontSize="14" Foreground="#35523E"/>
             <TextBox x:Name="FullNameTextBox" Height="40" Padding="12,0"
-                     Background="#FAFAFA" BorderBrush="#D9D9D9" BorderThickness="1"
+                     Background="#FFF8DC" BorderBrush="#D23830" BorderThickness="1"
                      CornerRadius="8" VerticalContentAlignment="Center"
-                     Watermark="Введите ФИО сотрудника"/>
+                     Watermark="Введите ФИО сотрудника"
+                     Foreground="#6B0403"/>
         </StackPanel>
 
         <!-- Username -->
         <StackPanel Grid.Row="3" Spacing="4" Margin="0 0 0 12">
-            <TextBlock Text="Логин:" FontWeight="SemiBold" FontSize="14" Foreground="#555"/>
+            <TextBlock Text="Логин:" FontWeight="SemiBold" FontSize="14" Foreground="#35523E"/>
             <TextBox x:Name="UsernameTextBox" Height="40" Padding="12,0"
-                     Background="#FAFAFA" BorderBrush="#D9D9D9" BorderThickness="1"
+                     Background="#FFF8DC" BorderBrush="#D23830" BorderThickness="1"
                      CornerRadius="8" VerticalContentAlignment="Center"
-                     Watermark="Введите логин для входа"/>
+                     Watermark="Введите логин для входа"
+                     Foreground="#6B0403"/>
         </StackPanel>
 
         <!-- Password -->
         <StackPanel Grid.Row="4" Spacing="4" Margin="0 0 0 12">
-            <TextBlock Text="Пароль:" FontWeight="SemiBold" FontSize="14" Foreground="#555"/>
+            <TextBlock Text="Пароль:" FontWeight="SemiBold" FontSize="14" Foreground="#35523E"/>
             <TextBox x:Name="PasswordTextBox" Height="40" Padding="12,0"
-                     Background="#FAFAFA" BorderBrush="#D9D9D9" BorderThickness="1"
+                     Background="#FFF8DC" BorderBrush="#D23830" BorderThickness="1"
                      CornerRadius="8" VerticalContentAlignment="Center"
                      PasswordChar="•"
-                     Watermark="Введите пароль"/>
+                     Watermark="Введите пароль"
+                     Foreground="#6B0403"/>
         </StackPanel>
 
         <!-- Role -->
         <StackPanel Grid.Row="5" Spacing="4" Margin="0 0 0 25">
-            <TextBlock Text="Должность:" FontWeight="SemiBold" FontSize="14" Foreground="#555"/>
+            <TextBlock Text="Должность:" FontWeight="SemiBold" FontSize="14" Foreground="#35523E"/>
             <ComboBox x:Name="RoleComboBox" Height="40" Padding="10,0"
-                      Background="#FAFAFA" BorderBrush="#D9D9D9" BorderThickness="1"
-                      CornerRadius="8"/>
+                      Background="#FFF8DC" BorderBrush="#D23830" BorderThickness="1"
+                      CornerRadius="8"
+                      Foreground="#6B0403"/>
         </StackPanel>
 
         <!-- Документы -->
@@ -94,15 +98,15 @@
                    Text="Документы"
                    FontWeight="SemiBold"
                    FontSize="16"
-                   Foreground="#666"
+                   Foreground="#35523E"
                    Margin="0 0 0 10"/>
 
         <!-- Photo -->
         <StackPanel Grid.Row="7" Orientation="Horizontal" Spacing="15" Margin="0 5 0 15">
             <Border x:Name="PhotoDropBorder"
                     Width="130" Height="130"
-                    Background="LightGray"
-                    BorderBrush="Gray"
+                    Background="#FFE4A3"
+                    BorderBrush="#D23830"
                     BorderThickness="2"
                     CornerRadius="12"
                     Cursor="Hand"
@@ -113,7 +117,8 @@
                            TextAlignment="Center"
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"
-                           Margin="10"/>
+                           Margin="10"
+                           Foreground="#6B0403"/>
             </Border>
 
             <StackPanel VerticalAlignment="Center" Spacing="8">
@@ -122,8 +127,8 @@
                 <Button Content="Выбрать фото"
                         Click="AddPhoto_Click"
                         Width="130" Height="38"
-                        Background="#2196F3"
-                        Foreground="White"
+                        Background="#D23830"
+                        Foreground="#FFF8DC"
                         FontWeight="SemiBold"
                         CornerRadius="8"/>
 
@@ -132,8 +137,8 @@
                         Content="Просмотреть фото"
                         Click="ViewPhoto_Click"
                         Width="130" Height="38"
-                        Background="#FF9800"
-                        Foreground="White"
+                        Background="#FFE4A3"
+                        Foreground="#6B0403"
                         FontWeight="SemiBold"
                         CornerRadius="8"
                         IsVisible="False"/>
@@ -163,8 +168,8 @@
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="15">
                 <Border x:Name="ContractDropBorder"
                         Width="130" Height="130"
-                        Background="LightGray"
-                        BorderBrush="Gray"
+                        Background="#FFE4A3"
+                        BorderBrush="#D23830"
                         BorderThickness="2"
                         CornerRadius="12"
                         Cursor="Hand"
@@ -175,7 +180,8 @@
                                TextAlignment="Center"
                                VerticalAlignment="Center"
                                HorizontalAlignment="Center"
-                               Margin="10"/>
+                               Margin="10"
+                               Foreground="#6B0403"/>
                 </Border>
 
                 <StackPanel VerticalAlignment="Center" Spacing="8">
@@ -183,8 +189,8 @@
                     <Button Content="Выбрать договор"
                             Click="AddContract_Click"
                             Width="130" Height="38"
-                            Background="#2196F3"
-                            Foreground="White"
+                            Background="#D23830"
+                            Foreground="#FFF8DC"
                             FontWeight="SemiBold"
                             CornerRadius="8"/>
 
@@ -241,7 +247,7 @@
 
         <!-- Ошибки -->
         <TextBlock Grid.Row="9" x:Name="ErrorTextBlock"
-                   Foreground="Red"
+                   Foreground="#D23830"
                    FontWeight="Bold"
                    TextWrapping="Wrap"
                    TextAlignment="Center"

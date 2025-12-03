@@ -4,27 +4,78 @@
         Title="Редактировать заказ"
         Width="480" Height="520"
         CanResize="False"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        Background="#FFE4A3">
 
     <StackPanel Margin="20" Spacing="15">
-        <TextBlock Text="Редактирование заказа" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+        <TextBlock Text="Редактирование заказа" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center"
+                   Foreground="#6B0403"/>
 
-        <TextBlock Text="Стол:" FontWeight="SemiBold"/>
-        <TextBlock x:Name="TableNumberText" FontWeight="Bold" FontSize="18" Foreground="#1565C0"/>
+        <TextBlock Text="Стол:" FontWeight="SemiBold" Foreground="#35523E"/>
+        <Border Background="#35523E" CornerRadius="8" Padding="12" BorderBrush="#D23830" BorderThickness="1">
+            <TextBlock x:Name="TableNumberText" FontWeight="Bold" FontSize="18" Foreground="#FFE4A3"/>
+        </Border>
 
-        <TextBlock Text="Количество гостей:" FontWeight="SemiBold"/>
-        <TextBox x:Name="CustomersCountBox" Watermark="Например: 4"/>
+        <TextBlock Text="Количество гостей:" FontWeight="SemiBold" Foreground="#35523E"/>
+        <TextBox x:Name="CustomersCountBox" 
+                 Watermark="Например: 4"
+                 Background="#FFF8DC" 
+                 Foreground="#6B0403"
+                 BorderBrush="#D23830" 
+                 BorderThickness="1"
+                 CornerRadius="8"
+                 Padding="12"
+                 Height="40"
+                 VerticalContentAlignment="Center"/>
 
-        <TextBlock Text="Состав заказа:" FontWeight="SemiBold"/>
-        <TextBox x:Name="ItemsBox" Height="140" AcceptsReturn="True" TextWrapping="Wrap"/>
+        <TextBlock Text="Состав заказа:" FontWeight="SemiBold" Foreground="#35523E"/>
+        <TextBox x:Name="ItemsBox" 
+                 Height="140" 
+                 AcceptsReturn="True" 
+                 TextWrapping="Wrap"
+                 Background="#FFF8DC" 
+                 Foreground="#6B0403"
+                 BorderBrush="#D23830" 
+                 BorderThickness="1"
+                 CornerRadius="8"
+                 Padding="12"/>
 
-        <TextBlock Text="Итоговая сумма (₽):" FontWeight="SemiBold"/>
-        <TextBox x:Name="TotalAmountBox" Watermark="0.00"/>
+        <TextBlock Text="Итоговая сумма (₽):" FontWeight="SemiBold" Foreground="#35523E"/>
+        <TextBox x:Name="TotalAmountBox" 
+                 Watermark="0.00"
+                 Background="#FFF8DC" 
+                 Foreground="#6B0403"
+                 BorderBrush="#D23830" 
+                 BorderThickness="1"
+                 CornerRadius="8"
+                 Padding="12"
+                 Height="40"
+                 VerticalContentAlignment="Center"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="15" Margin="0,20">
-            <Button Content="Отмена" Click="Cancel_Click" Width="100"/>
-            <Button Content="Сохранить" Click="Save_Click" 
-                    Background="#1976D2" Foreground="White" Width="120" FontWeight="Bold"/>
+            <Button Content="Отмена" 
+                    Click="Cancel_Click" 
+                    Width="100"
+                    Height="44"
+                    Background="#FFE4A3"
+                    Foreground="#6B0403"
+                    BorderBrush="#D23830"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    FontWeight="SemiBold"/>
+            <Button Content="Сохранить" 
+                    Click="Save_Click" 
+                    Background="#D23830" 
+                    Foreground="#FFE4A3" 
+                    Width="120" 
+                    Height="44"
+                    FontWeight="Bold"
+                    BorderBrush="#D23830"
+                    BorderThickness="2"
+                    CornerRadius="8"/>
         </StackPanel>
     </StackPanel>
 </Window>

@@ -5,26 +5,44 @@
         Width="400"
         Height="200"
         SizeToContent="Height"
-        WindowStartupLocation="CenterOwner">
-        
-    <StackPanel Margin="20" Spacing="15">
-        <TextBlock x:Name="MessageText" 
-                   TextWrapping="Wrap" 
-                   FontSize="14"/>
+        WindowStartupLocation="CenterOwner"
+        Background="#35523E">
+
+    <StackPanel Margin="20" Spacing="15" Background="Transparent">
+        <Border Background="#6B0403" 
+                CornerRadius="12" 
+                Padding="20" 
+                BorderBrush="#D23830" 
+                BorderThickness="2">
+            <TextBlock x:Name="MessageText" 
+                       TextWrapping="Wrap" 
+                       FontSize="14"
+                       Foreground="#FFE4A3"/>
+        </Border>
                    
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Spacing="10">
             <Button Content="Нет"
                     Width="80"
-                    Height="30"
+                    Height="36"
+                    Background="#FFE4A3"
+                    Foreground="#6B0403"
+                    FontWeight="SemiBold"
+                    CornerRadius="8"
+                    BorderBrush="#D23830"
+                    BorderThickness="2"
                     Click="NoButton_Click"/>
                     
             <Button Content="Да"
                     Width="80"
-                    Height="30"
-                    Background="#FFDC2626"
-                    Foreground="White"
+                    Height="36"
+                    Background="#D23830"
+                    Foreground="#FFE4A3"
+                    FontWeight="Bold"
+                    CornerRadius="8"
+                    BorderBrush="#D23830"
+                    BorderThickness="2"
                     Click="YesButton_Click"/>
         </StackPanel>
     </StackPanel>

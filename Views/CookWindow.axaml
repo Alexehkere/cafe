@@ -6,76 +6,62 @@
         x:Class="MyApp.Views.CookWindow"
         Title="Повар"
         Width="950" Height="700"
-        Background="#F7F8FA"
+        Background="#FFE4A3"
         Padding="20">
 
     <Window.Resources>
         <conv:InverseBoolConverter x:Key="InverseBoolConverter"/>
     </Window.Resources>
 
-    <DockPanel LastChildFill="True" >
+    <DockPanel LastChildFill="True">
 
-        <!-- Header moved to top dock -->
+        <!-- Header -->
         <TextBlock Text="Работа повара"
                    FontSize="26"
                    FontWeight="Bold"
-                   Foreground="#222"
+                   Foreground="#6B0403"
                    HorizontalAlignment="Center"
                    DockPanel.Dock="Top"
                    Margin="0,0,0,10"/>
-
-        <!-- Button row above list for common actions, takes dock top -->
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,0,0,10">
-            <Button Content="Обновить заказы"
-                    Background="#2980B9" Foreground="White" FontWeight="SemiBold"
-                    Width="140" Height="44" CornerRadius="10"/>
-            <Button Content="Завершить заказ"
-                    Background="#43A047" Foreground="White" FontWeight="SemiBold"
-                    Width="140" Height="44" CornerRadius="10"/>
-            <Button Content="Отмена"
-                    Background="#E53935" Foreground="White" FontWeight="SemiBold"
-                    Width="140" Height="44" CornerRadius="10"/>
-        </StackPanel>
-
-        <!-- Main ListBox filling remaining space -->
+        <!-- Main ListBox -->
         <ListBox x:Name="OrdersListBox"
                  DoubleTapped="OrdersListBox_DoubleTapped"
-                 Background="White"
-                 BorderBrush="#D1D1D6"
-                 BorderThickness="1"
+                 Background="#FFE4A3"
+                 BorderBrush="#D23830"
+                 BorderThickness="2"
                  CornerRadius="10"
                  Padding="12"
                  FontSize="15"
-                 Foreground="#333"
+                 Foreground="#6B0403"
                  ScrollViewer.VerticalScrollBarVisibility="Auto">
 
             <ListBox.ItemTemplate>
                 <DataTemplate DataType="models:Order">
-                    <Border Background="#FAFAFA"
+                    <Border Background="#35523E"
                             CornerRadius="8"
                             Padding="16"
                             Margin="6"
-                            BorderBrush="#E0E0E0"
-                            BorderThickness="1"
-                            Cursor="Hand"
-                            >
+                            BorderBrush="#D23830"
+                            BorderThickness="2"
+                            Cursor="Hand">
                         <Grid ColumnDefinitions="70,110,*,150,120" VerticalAlignment="Center">
                             <TextBlock Grid.Column="0"
                                        Text="{Binding Id, StringFormat=№{0}}"
                                        FontWeight="Bold"
-                                       Foreground="#1976D2"
+                                       Foreground="#D23830"
                                        VerticalAlignment="Center"/>
                             <TextBlock Grid.Column="1"
                                        Text="{Binding TableNumber, StringFormat=Стол {0}}"
-                                       Foreground="#555"
+                                       Foreground="#FFE4A3"
                                        VerticalAlignment="Center"/>
                             <TextBlock Grid.Column="2"
                                        Text="{Binding Items}"
                                        TextTrimming="CharacterEllipsis"
+                                       Foreground="#FFE4A3"
                                        VerticalAlignment="Center"/>
                             <TextBlock Grid.Column="3"
                                        Text="{Binding CreatedAt, StringFormat={}{0:HH:mm}}"
-                                       Foreground="#6A1B9A"
+                                       Foreground="#D23830"
                                        FontWeight="SemiBold"
                                        VerticalAlignment="Center"
                                        HorizontalAlignment="Center"/>
@@ -91,10 +77,10 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <!-- Empty TextBlock visible only when no orders -->
+        <!-- Empty state -->
         <TextBlock Text="Нет заказов"
                    FontSize="20"
-                   Foreground="#999999"
+                   Foreground="#FFE4A3"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center"
                    IsVisible="{Binding Items.Count, ElementName=OrdersListBox, Converter={StaticResource InverseBoolConverter}}"
