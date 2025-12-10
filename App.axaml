@@ -24,7 +24,7 @@
             <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource Self}}"/>
         </Style>
 
-        <!-- Pressed слегка затемняет -->
+        
         <Style Selector="Button:pressed">
             <Setter Property="Opacity" Value="0.95"/>
         </Style>

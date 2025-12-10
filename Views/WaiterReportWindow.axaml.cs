@@ -1,9 +1,10 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
 using MyApp.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Threading.Tasks;
-using MyApp.Services;
 
 namespace MyApp.Views
 {
@@ -23,44 +24,84 @@ namespace MyApp.Views
         private async Task LoadReportAsync()
         {
             using var db = new AppDbContext();
+
             var shift = await db.WaiterShifts
                 .FirstOrDefaultAsync(s => s.Id == _waiterShiftId && s.WaiterId == _waiterId);
 
             if (shift == null)
             {
-                TitleText.Text = "Смена не найдена";
+                TitleText.Text = "СМЕНА НЕ НАЙДЕНА";
                 return;
             }
 
-            // Получаем заказы через отдельный запрос к Orders
             var orders = await db.Orders
                 .Where(o => o.WaiterShiftId == _waiterShiftId)
                 .OrderBy(o => o.CreatedAt)
                 .ToListAsync();
 
-            TitleText.Text = "Отчёт официанта";
-            ShiftInfoText.Text = $"Смена: {shift.StartAt:dd.MM.yyyy HH:mm} — {(shift.EndAt?.ToString("dd.MM.yyyy HH:mm") ?? "Активна")}";
+            TitleText.Text = "ОТЧЁТ ОФИЦИАНТА";
+
+            ShiftInfoText.Text = $"Смена: {shift.StartAt:dd.MM.yyyy HH:mm} — {(shift.EndAt != null ? shift.EndAt.Value.ToString("HH:mm") : "Активна")}";
 
             ContentPanel.Children.Clear();
 
-            ContentPanel.Children.Add(new TextBlock { Text = $"Всего заказов: {orders.Count}" });
-            var paid = orders.Where(o => o.Status == "Paid").ToList();
-            ContentPanel.Children.Add(new TextBlock { Text = $"Оплачено: {paid.Count}" });
+            // Стили для всех TextBlock
+            void AddLine(string text, bool bold = false, bool green = false)
+            {
+                var tb = new TextBlock
+                {
+                    Text = text,
+                    FontSize = bold ? 34 : 28,
+                    FontWeight = bold ? FontWeight.ExtraBold : FontWeight.SemiBold,
+                    Foreground = green ? new SolidColorBrush(Color.Parse("#58D68D")) : Brushes.White,
+                    Margin = new Thickness(0, 8, 0, 8)
+                };
+                ContentPanel.Children.Add(tb);
+            }
 
-            var cash = paid.Where(o => o.PaymentMethod == "Cash").Sum(o => o.TotalAmount);
-            var card = paid.Where(o => o.PaymentMethod == "Card").Sum(o => o.TotalAmount);
-            ContentPanel.Children.Add(new TextBlock { Text = $"Наличные: {cash:C}" });
-            ContentPanel.Children.Add(new TextBlock { Text = $"Карта: {card:C}" });
-            ContentPanel.Children.Add(new TextBlock { Text = $"Итого выручка: {(cash + card):C}", FontWeight = Avalonia.Media.FontWeight.Bold });
+            void AddSeparator()
+            {
+                ContentPanel.Children.Add(new Separator
+                {
+                    Background = new SolidColorBrush(Color.Parse("#58D68D")),
+                    Height = 4,
+                    Margin = new Thickness(0, 20, 0, 20)
+                });
+            }
 
-            ContentPanel.Children.Add(new Separator());
+            // Основная инфа
+            AddLine($"Всего заказов: {orders.Count}");
+            var paidOrders = orders.Where(o => o.Status == "Paid").ToList();
+            AddLine($"Оплачено: {paidOrders.Count}");
+
+            var cash = paidOrders.Where(o => o.PaymentMethod == "Cash").Sum(o => o.TotalAmount);
+            var card = paidOrders.Where(o => o.PaymentMethod == "Card").Sum(o => o.TotalAmount);
+
+            AddLine($"Наличные: {cash:C}");
+            AddLine($"Карта: {card:C}");
+
+            AddSeparator();
+            AddLine($"Итого выручка: {(cash + card):C}", bold: true, green: true);
+            AddSeparator();
+
+            // Список заказов — серый, читаемый
             foreach (var o in orders)
             {
-                var t = new TextBlock { Text = $"#{o.Id} | {o.CreatedAt:HH:mm} | Стол {o.TableNumber} | {o.TotalAmount:C} | {o.Status}" };
-                ContentPanel.Children.Add(t);
+                var statusText = o.Status == "Paid" ? "Оплачен" : "В работе";
+                var statusColor = o.Status == "Paid" ? "#58D68D" : "#FF6B6B";
+
+                var tb = new TextBlock
+                {
+                    Text = $"#{o.Id} | {o.CreatedAt:HH:mm} | Стол {o.TableNumber} | {o.TotalAmount:C} | {statusText}",
+                    FontSize = 26,
+                    Foreground = new SolidColorBrush(Color.Parse("#AAAAAA")),
+                    Margin = new Thickness(0, 12, 0, 12)
+                };
+                ContentPanel.Children.Add(tb);
             }
         }
 
-        private void Close_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => Close();
+        private void Close_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+            => Close();
     }
 }

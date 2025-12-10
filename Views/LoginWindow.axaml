@@ -2,95 +2,138 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="MyApp.Views.LoginWindow"
         Icon="avares://MyApp/Assets/avalonia-logo.ico"
-        Width="600"
-        Height="560"
+        Width="520"
+        Height="720"
         CanResize="False"
         WindowStartupLocation="CenterScreen"
-        RequestedThemeVariant="Light"
-        Background="#6B0403"
+        Background="#0A0E17"
         Title="Авторизация">
 
+    <!-- Градиентный фон -->
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#1A0033" Offset="0"/>
+            <GradientStop Color="#0F0A1A" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
     <Grid>
-        <!-- Central card with subtle shadow -->
-        <Border Width="500"
-                Padding="40"
-                CornerRadius="20"
-                Background="#35523E"
-                BorderBrush="#D23830"
+        <!-- Центральная карточка -->
+        <Border Width="400"
+                Background="#1C1F2E"
+                CornerRadius="32"
+                BorderBrush="#58D68D33"
                 BorderThickness="2"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Effect="{DynamicResource ShadowEffect}">
+                Padding="40">
 
-            <StackPanel Spacing="20">
+            <Grid RowDefinitions="Auto,*,Auto">
 
-                <TextBlock Text="Добро пожаловать"
-                           FontSize="28"
-                           HorizontalAlignment="Center"
-                           FontWeight="SemiBold"
-                           Foreground="#FFE4A3"
-                           Margin="0 0 0 10"/>
+                <!-- Верхняя часть: логотип + приветствие -->
+                <StackPanel Grid.Row="0" Spacing="24" HorizontalAlignment="Center">
+                    <!-- Круглая иконка -->
+                    <Border Width="120" Height="120" CornerRadius="60" Background="#58D68D">
+                        <PathIcon Data="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z"
+                                  Foreground="#0A0E17" Width="60" Height="60"/>
+                    </Border>
 
-                <!-- Username -->
-                <StackPanel Spacing="6">
-                    <TextBlock Text="Логин"
-                               Foreground="#FFE4A3"
-                               FontSize="14"/>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="ДОБРО ПОЖАЛОВАТЬ"
+                                   FontSize="30"
+                                   FontWeight="ExtraBold"
+                                   Foreground="#58D68D"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Система управления кафе"
+                                   FontSize="16"
+                                   Foreground="#999999"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Поля ввода -->
+                <StackPanel Grid.Row="1" Spacing="28" Margin="0,40,0,40">
+
+                    <!-- Логин -->
                     <TextBox x:Name="UsernameTextBox"
-                             MinHeight="44"
-                             Background="#FFE4A3"
-                             BorderBrush="#D23830"
-                             BorderThickness="2"
-                             CornerRadius="10"
                              Watermark="Введите логин"
-                             Padding="14,0"
-                             VerticalContentAlignment="Center"
-                             FontSize="16"
-                             FontWeight="Normal"
-                             Foreground="#6B0403"/>
-                </StackPanel>
-
-                <!-- Password -->
-                <StackPanel Spacing="6">
-                    <TextBlock Text="Пароль"
-                               Foreground="#FFE4A3"
-                               FontSize="14"/>
-                    <TextBox x:Name="PasswordTextBox"
-                             MinHeight="44"
-                             Background="#FFE4A3"
-                             BorderBrush="#D23830"
+                             FontSize="18"
+                             Padding="20,16"
+                             Background="#252A3A"
+                             Foreground="White"
+                             BorderBrush="#444C66"
                              BorderThickness="2"
-                             CornerRadius="10"
-                             PasswordChar="•"
+                             CornerRadius="20"
+                             CaretBrush="#58D68D">
+                        <TextBox.Styles>
+                            <Style Selector="TextBox:focus">
+                                <Setter Property="BorderBrush" Value="#58D68D"/>
+                                <Setter Property="BorderThickness" Value="3"/>
+                            </Style>
+                        </TextBox.Styles>
+                    </TextBox>
+
+                    <!-- Пароль -->
+                    <TextBox x:Name="PasswordTextBox"
                              Watermark="Введите пароль"
-                             Padding="14,0"
-                             VerticalContentAlignment="Center"
-                             FontSize="16"
-                             FontWeight="Normal"
-                             Foreground="#6B0403"/>
+                             FontSize="18"
+                             Padding="20,16"
+                             Background="#252A3A"
+                             Foreground="White"
+                             BorderBrush="#444C66"
+                             BorderThickness="2"
+                             CornerRadius="20"
+                             PasswordChar="●"
+                             CaretBrush="#58D68D">
+                        <TextBox.Styles>
+                            <Style Selector="TextBox:focus">
+                                <Setter Property="BorderBrush" Value="#58D68D"/>
+                                <Setter Property="BorderThickness" Value="3"/>
+                            </Style>
+                        </TextBox.Styles>
+                    </TextBox>
+
                 </StackPanel>
 
-                <Button Content="Войти"
-                        Height="52"
-                        Margin="0,10,0,0"
+                <!-- Кнопка входа — большая, снизу -->
+                <Button Grid.Row="2"
+                        Content="ВОЙТИ В СИСТЕМУ"
+                        Click="LoginButton_Click"
+                        Height="70"
                         FontSize="22"
                         FontWeight="Bold"
-                        Foreground="#6B0403"
-                        Background="#D23830"
+                        Foreground="White"
+                        CornerRadius="35"
                         HorizontalAlignment="Stretch"
-                        CornerRadius="12"
-                        Click="LoginButton_Click">
-                    <Button.HorizontalContentAlignment>Center</Button.HorizontalContentAlignment>
-                    <Button.VerticalContentAlignment>Center</Button.VerticalContentAlignment>
+                        Cursor="Hand">
+
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                            <GradientStop Color="#58D68D" Offset="0"/>
+                            <GradientStop Color="#00D4AA" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+
+                    <!-- Анимации -->
+                    <Button.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Transitions">
+                                <Transitions>
+                                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18"/>
+                                </Transitions>
+                            </Setter>
+                            <Setter Property="RenderTransform" Value="scale(1)"/>
+                        </Style>
+                        <Style Selector="Button:pointerover">
+                            <Setter Property="RenderTransform" Value="scale(1.04)"/>
+                        </Style>
+                        <Style Selector="Button:pressed">
+                            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+                        </Style>
+                    </Button.Styles>
                 </Button>
 
-            </StackPanel>
+            </Grid>
         </Border>
     </Grid>
-
-    <Window.Resources>
-        <DropShadowEffect x:Key="ShadowEffect"
-                          Color="#40D23830"
-                          BlurRadius="15"/>
-    </Window.Resources>
 </Window>

@@ -2,142 +2,202 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="MyApp.Views.OrderEditWindow"
         Title="Редактирование заказа"
-        Width="500"
-        Height="650"
+        Width="660"
+        Height="900"
         WindowStartupLocation="CenterOwner"
-        Background="#FFE4A3">
+        CanResize="False"
+        Background="#0A0E17">
 
-    <StackPanel Margin="24" Spacing="16">
-        <TextBlock Text="Редактирование заказа"
-                   FontSize="26"
-                   FontWeight="Bold"
-                   HorizontalAlignment="Center"
-                   Foreground="#6B0403"/>
+    <Border Margin="50"
+            Background="#12171F"
+            CornerRadius="40"
+            Padding="50"
+            BorderBrush="#58D68D"
+            BorderThickness="4">
 
-        <Border Background="#35523E"
-                CornerRadius="16"
-                Padding="24"
-                BorderBrush="#D23830"
-                BorderThickness="2"
-                BoxShadow="0 4 20 0 #20000000">
+        <ScrollViewer>
+            <StackPanel Spacing="40">
 
-            <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto">
                 <!-- Заголовок -->
-                <TextBlock x:Name="TitleText" Grid.Row="0"
-                           FontSize="26"
-                           FontWeight="Bold"
-                           Foreground="#FFE4A3"/>
+                <TextBlock Text="РЕДАКТИРОВАНИЕ ЗАКАЗА"
+                           FontSize="48"
+                           FontWeight="ExtraBold"
+                           Foreground="#58D68D"
+                           HorizontalAlignment="Center"/>
 
-                <!-- Стол и гости -->
-                <Grid Grid.Row="1" ColumnDefinitions="*,*" Margin="0,12,0,0">
-                    <StackPanel Margin="0,0,5,0">
-                        <TextBlock Text="Номер стола:" FontWeight="SemiBold" Foreground="#FFE4A3"/>
-                        <TextBox x:Name="TableNumberBox" FontSize="16"
-                                 Background="#FFF8DC" Foreground="#6B0403" BorderBrush="#D23830" BorderThickness="1"
-                                 CornerRadius="6" Padding="6"/>
+                <!-- Основная карточка -->
+                <Border Background="#0F141A"
+                        CornerRadius="35"
+                        Padding="45">
+
+                    <StackPanel Spacing="35">
+
+                        <!-- Номер заказа (если нужно) -->
+                        <TextBlock x:Name="TitleText"
+                                   FontSize="36"
+                                   FontWeight="ExtraBold"
+                                   Foreground="#58D68D"
+                                   HorizontalAlignment="Center"/>
+
+                        <!-- Стол и гости -->
+                        <Grid ColumnDefinitions="*,*">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="НОМЕР СТОЛА" Foreground="#888888" FontSize="18"/>
+                                <TextBox x:Name="TableNumberBox"
+                                         Height="80"
+                                         FontSize="32"
+                                         FontWeight="Bold"
+                                         Foreground="White"
+                                         Background="#1A2233"
+                                         BorderBrush="#58D68D"
+                                         BorderThickness="3"
+                                         CornerRadius="28"
+                                         Padding="25,0"
+                                         CaretBrush="#58D68D"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Spacing="10">
+                                <TextBlock Text="КОЛИЧЕСТВО ГОСТЕЙ" Foreground="#888888" FontSize="18"/>
+                                <TextBox x:Name="CustomersCountBox"
+                                         Height="80"
+                                         FontSize="32"
+                                         FontWeight="Bold"
+                                         Foreground="White"
+                                         Background="#1A2233"
+                                         BorderBrush="#58D68D"
+                                         BorderThickness="3"
+                                         CornerRadius="28"
+                                         Padding="25,0"
+                                         CaretBrush="#58D68D"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Дата и время -->
+                        <TextBlock x:Name="CreatedAtText"
+                                   FontSize="24"
+                                   Foreground="#AAAAAA"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,10"/>
+
+                        <!-- Разделитель -->
+                        <Border Height="4" Background="#58D68D" CornerRadius="2"/>
+
+                        <!-- Состав заказа -->
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="СОСТАВ ЗАКАЗА" Foreground="#58D68D" FontSize="26" FontWeight="SemiBold"/>
+                            <TextBox x:Name="ItemsBox"
+                                     Height="180"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     FontSize="24"
+                                     LineHeight="38"
+                                     Foreground="#E8E8E8"
+                                     Background="#1A2233"
+                                     BorderBrush="#58D68D"
+                                     BorderThickness="3"
+                                     CornerRadius="28"
+                                     Padding="30"
+                                     CaretBrush="#58D68D"/>
+                        </StackPanel>
+
+                        <!-- Сумма -->
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="СУММА К ОПЛАТЕ" Foreground="#58D68D" FontSize="26" FontWeight="SemiBold"/>
+                            <TextBox x:Name="AmountBox"
+                                     Height="90"
+                                     FontSize="40"
+                                     FontWeight="ExtraBold"
+                                     Foreground="#58D68D"
+                                     Background="#1A2233"
+                                     BorderBrush="#58D68D"
+                                     BorderThickness="3"
+                                     CornerRadius="32"
+                                     Padding="30,0"
+                                     HorizontalContentAlignment="Center"
+                                     CaretBrush="#58D68D"/>
+                        </StackPanel>
+
+                        <!-- Статус -->
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="СТАТУС ЗАКАЗА" Foreground="#58D68D" FontSize="26" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="StatusComboBox"
+                                      Height="85"
+                                      FontSize="28"
+                                      Background="#1A2233"
+                                      Foreground="White"
+                                      BorderBrush="#58D68D"
+                                      BorderThickness="3"
+                                      CornerRadius="30"
+                                      Padding="30,0"
+                                      SelectionChanged="StatusComboBox_SelectionChanged"/>
+                        </StackPanel>
+
+                        <!-- Способ оплаты (виден только при статусе "Оплачен") -->
+                        <StackPanel x:Name="PaymentMethodPanel"
+                                    Spacing="12"
+                                    IsVisible="False">
+                            <TextBlock Text="СПОСОБ ОПЛАТЫ" Foreground="#58D68D" FontSize="26" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="PaymentMethodComboBox"
+                                      Height="85"
+                                      FontSize="28"
+                                      Background="#1A2233"
+                                      Foreground="White"
+                                      BorderBrush="#58D68D"
+                                      BorderThickness="3"
+                                      CornerRadius="30"
+                                      Padding="30,0"/>
+                        </StackPanel>
+
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                        <TextBlock Text="Количество гостей:" FontWeight="SemiBold" Foreground="#FFE4A3"/>
-                        <TextBox x:Name="CustomersCountBox" FontSize="16"
-                                 Background="#FFF8DC" Foreground="#6B0403" BorderBrush="#D23830" BorderThickness="1"
-                                 CornerRadius="6" Padding="6"/>
-                    </StackPanel>
+                </Border>
+
+                <!-- Кнопки снизу — как везде у тебя: по центру, большие, красивые -->
+                <Grid HorizontalAlignment="Center" Margin="0,30,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                            Content="СОХРАНИТЬ"
+                            Click="Save_Click"
+                            Background="#58D68D"
+                            Foreground="#0A0E17"
+                            FontSize="28"
+                            FontWeight="Bold"
+                            Height="100"
+                            Width="320"
+                            CornerRadius="50"
+                            Cursor="Hand">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#66E2A3"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+
+                    <Button Grid.Column="2"
+                            x:Name="PayButton"
+                            Content="ОПЛАТИТЬ"
+                            Click="Pay_Click"
+                            Background="#2C3E50"
+                            Foreground="#58D68D"
+                            FontSize="28"
+                            FontWeight="Bold"
+                            Height="100"
+                            Width="320"
+                            CornerRadius="50"
+                            Cursor="Hand">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#3E5066"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
                 </Grid>
 
-                <!-- Дата и время -->
-                <TextBlock x:Name="CreatedAtText" Grid.Row="2"
-                           FontSize="14"
-                           Foreground="#FFE4A3"
-                           Margin="0,8,0,16"/>
-
-                <Separator Grid.Row="3" Background="#D23830" Height="2"/>
-
-                <!-- Состав заказа -->
-                <StackPanel Grid.Row="4" Margin="0,16,0,0" Spacing="8">
-                    <TextBlock Text="Состав заказа:" FontWeight="SemiBold" Foreground="#FFE4A3"/>
-                    <TextBox x:Name="ItemsBox" 
-                             TextWrapping="Wrap"
-                             FontSize="16"
-                             Height="100"
-                             AcceptsReturn="True"
-                             Background="#FFF8DC"
-                             Foreground="#6B0403"
-                             BorderBrush="#D23830"
-                             BorderThickness="1"
-                             CornerRadius="6"
-                             Padding="6"/>
-                </StackPanel>
-
-                <!-- Сумма -->
-                <StackPanel Grid.Row="5" Margin="0,16,0,0" Spacing="8">
-                    <TextBlock Text="Сумма (₽):" FontWeight="SemiBold" Foreground="#FFE4A3"/>
-                    <TextBox x:Name="AmountBox" 
-                             FontSize="16"
-                             FontWeight="Bold"
-                             Background="#FFF8DC"
-                             Foreground="#6B0403"
-                             BorderBrush="#D23830"
-                             BorderThickness="1"
-                             CornerRadius="6"
-                             Padding="6"/>
-                </StackPanel>
-
-                <Separator Grid.Row="6" Background="#D23830" Height="2" Margin="0,16"/>
-
-                <!-- Статус -->
-                <StackPanel Grid.Row="7" Margin="0,16,0,0" Spacing="8">
-                    <TextBlock Text="Статус заказа:" FontWeight="SemiBold" Foreground="#FFE4A3"/>
-                    <ComboBox x:Name="StatusComboBox" 
-                              FontSize="16"
-                              Height="40"
-                              Background="#FFF8DC"
-                              Foreground="#6B0403"
-                              BorderBrush="#D23830"
-                              BorderThickness="1"
-                              CornerRadius="6"
-                              SelectionChanged="StatusComboBox_SelectionChanged"/>
-                </StackPanel>
-
-                <!-- Способ оплаты (если оплачен) -->
-                <StackPanel x:Name="PaymentMethodPanel" Grid.Row="8" Margin="0,16,0,0" IsVisible="False" Spacing="8">
-                    <TextBlock Text="Способ оплаты:" FontWeight="SemiBold" Foreground="#FFE4A3"/>
-                    <ComboBox x:Name="PaymentMethodComboBox" 
-                              FontSize="16"
-                              Height="40"
-                              Background="#FFF8DC"
-                              Foreground="#6B0403"
-                              BorderBrush="#D23830"
-                              BorderThickness="1"
-                              CornerRadius="6"/>
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <!-- Кнопки -->
-        <Grid ColumnDefinitions="*,*" Margin="0,10,0,0">
-            <Button Content="Сохранить"
-                    Click="Save_Click"
-                    Background="#D23830"
-                    Foreground="#FFE4A3"
-                    FontSize="16"
-                    Height="52"
-                    CornerRadius="12"
-                    Margin="0,0,5,0"
-                    BorderBrush="#D23830"
-                    BorderThickness="2"/>
-
-            <Button Grid.Column="1"
-                    Content="Оплатить"
-                    x:Name="PayButton"
-                    Click="Pay_Click"
-                    Background="#2E7D32"
-                    Foreground="#FFE4A3"
-                    FontSize="16"
-                    Height="52"
-                    CornerRadius="12"
-                    Margin="5,0,0,0"
-                    BorderBrush="#2E7D32"
-                    BorderThickness="2"/>
-        </Grid>
-    </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
 </Window>

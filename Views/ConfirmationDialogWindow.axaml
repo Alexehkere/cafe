@@ -1,49 +1,87 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="MyApp.Views.ConfirmationDialogWindow"
-        Title="ConfirmationDialogWindow"
-        Width="400"
-        Height="200"
-        SizeToContent="Height"
+        Title="Подтверждение"
+        Width="800"
+        Height="520"
+        CanResize="False"
         WindowStartupLocation="CenterOwner"
-        Background="#35523E">
+        Background="Transparent"
+        ExtendClientAreaToDecorationsHint="True">
 
-    <StackPanel Margin="20" Spacing="15" Background="Transparent">
-        <Border Background="#6B0403" 
-                CornerRadius="12" 
-                Padding="20" 
-                BorderBrush="#D23830" 
-                BorderThickness="2">
-            <TextBlock x:Name="MessageText" 
-                       TextWrapping="Wrap" 
-                       FontSize="14"
-                       Foreground="#FFE4A3"/>
+    <!-- Полупрозрачный тёмный фон -->
+    <Border Background="#AA000000"
+            CornerRadius="50">
+
+        <!-- Основная карточка -->
+        <Border Background="#12171F"
+                CornerRadius="50"
+                BorderBrush="#58D68D"
+                BorderThickness="6"
+                Padding="60"
+                Margin="40">
+
+            <Grid RowDefinitions="*,Auto" VerticalAlignment="Center">
+
+                <!-- ТЕКСТ — С ПРОКРУТКОЙ, ЧТОБЫ НИКОГДА НЕ ОБРЕЗАЛСЯ -->
+                <ScrollViewer Grid.Row="0" 
+                              MaxHeight="300"
+                              Margin="0,0,0,50"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="MessageText"
+                               Text="Вы уверены, что хотите выполнить это действие?"
+                               TextWrapping="Wrap"
+                               FontSize="34"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               TextAlignment="Center"
+                               LineHeight="48"
+                               HorizontalAlignment="Center"/>
+                </ScrollViewer>
+
+                <!-- КНОПКИ — БОЛЬШИЕ, КРАСИВЫЕ, ПО ЦЕНТРУ -->
+                <Grid Grid.Row="1" 
+                      HorizontalAlignment="Center"
+                      ColumnDefinitions="*,*">
+
+                    <Button Content="НЕТ"
+                            Click="NoButton_Click"
+                            Width="300"
+                            Height="110"
+                            Background="#2C3E50"
+                            Foreground="#58D68D"
+                            FontSize="36"
+                            FontWeight="Bold"
+                            CornerRadius="55"
+                            Margin="0,0,50,0"
+                            Cursor="Hand">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#3E5066"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+
+                    <Button Grid.Column="1"
+                            Content="ДА"
+                            Click="YesButton_Click"
+                            Width="300"
+                            Height="110"
+                            Background="#58D68D"
+                            Foreground="#0A0E17"
+                            FontSize="36"
+                            FontWeight="Bold"
+                            CornerRadius="55"
+                            Margin="50,0,0,0"
+                            Cursor="Hand">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#66E2A3"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </Grid>
+            </Grid>
         </Border>
-                   
-        <StackPanel Orientation="Horizontal"
-                    HorizontalAlignment="Right"
-                    Spacing="10">
-            <Button Content="Нет"
-                    Width="80"
-                    Height="36"
-                    Background="#FFE4A3"
-                    Foreground="#6B0403"
-                    FontWeight="SemiBold"
-                    CornerRadius="8"
-                    BorderBrush="#D23830"
-                    BorderThickness="2"
-                    Click="NoButton_Click"/>
-                    
-            <Button Content="Да"
-                    Width="80"
-                    Height="36"
-                    Background="#D23830"
-                    Foreground="#FFE4A3"
-                    FontWeight="Bold"
-                    CornerRadius="8"
-                    BorderBrush="#D23830"
-                    BorderThickness="2"
-                    Click="YesButton_Click"/>
-        </StackPanel>
-    </StackPanel>
+    </Border>
 </Window>

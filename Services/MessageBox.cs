@@ -1,128 +1,143 @@
-using Avalonia.Controls;
-using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Layout;
 using System.Threading.Tasks;
 
-namespace MyApp.Services;
-
-public static class MessageBox
+namespace MyApp.Services
 {
-    public static Task Show(Window parent, string text, string title = "Сообщение")
+    public static class MessageBox
     {
-        return ShowInternal(parent, text, title, false);
-    }
+        public static Task Show(Window parent, string text, string title = "Сообщение")
+            => ShowInternal(parent, text, title, false);
 
-    public static Task<bool> Show(Window parent, string text, string title, bool yesNo)
-    {
-        return ShowInternal(parent, text, title, yesNo);
-    }
+        public static Task<bool> Show(Window parent, string text, string title, bool yesNo)
+            => ShowInternal(parent, text, title, yesNo);
 
-    private static TaskCompletionSource<bool> _tcs;
-
-    private static async Task<bool> ShowInternal(Window parent, string text, string title, bool yesNo)
-    {
-        var msgbox = new Window
+        private static async Task<bool> ShowInternal(Window parent, string text, string title, bool yesNo)
         {
-            Title = title,
-            Width = 380,
-            Height = 180,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            CanResize = false,
-            Background = new SolidColorBrush(Color.Parse("#FFE4A3"))
-        };
-
-        var stack = new StackPanel
-        {
-            Margin = new Thickness(20),
-            Spacing = 15
-        };
-
-        stack.Children.Add(new TextBlock
-        {
-            Text = text,
-            TextWrapping = TextWrapping.Wrap,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            FontSize = 16,
-            Foreground = new SolidColorBrush(Color.Parse("#6B0403")),
-            FontWeight = FontWeight.Bold
-        });
-
-        var buttonsPanel = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Spacing = 12
-        };
-
-        bool result = false;
-        _tcs = new TaskCompletionSource<bool>();
-
-        if (yesNo)
-        {
-            var yesBtn = new Button
+            var msgbox = new Window
             {
-                Content = "Да",
-                Width = 80,
-                Background = new SolidColorBrush(Color.Parse("#D23830")),
-                Foreground = new SolidColorBrush(Color.Parse("#FFE4A3")),
+                Title = title,
+                Width = 620,
+                Height = 360,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                CanResize = false,
+                Background = new SolidColorBrush(Color.Parse("#0A0E17"))
+            };
+
+            var border = new Border
+            {
+                Background = new SolidColorBrush(Color.Parse("#12171F")),
+                CornerRadius = new CornerRadius(40),
+                BorderBrush = new SolidColorBrush(Color.Parse("#58D68D")),
+                BorderThickness = new Thickness(5),
+                Padding = new Thickness(50)
+            };
+
+            var stack = new StackPanel
+            {
+                Spacing = 40,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+
+            stack.Children.Add(new TextBlock
+            {
+                Text = text,
+                FontSize = 32,
                 FontWeight = FontWeight.SemiBold,
-                CornerRadius = new CornerRadius(6)
-            };
-            var noBtn = new Button
+                Foreground = Brushes.White,
+                TextWrapping = TextWrapping.Wrap,
+                TextAlignment = TextAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center
+            });
+
+            var buttonsPanel = new StackPanel
             {
-                Content = "Нет",
-                Width = 80,
-                Background = new SolidColorBrush(Color.Parse("#D23830")),
-                Foreground = new SolidColorBrush(Color.Parse("#FFE4A3")),
-                FontWeight = FontWeight.SemiBold,
-                CornerRadius = new CornerRadius(6)
+                Orientation = Orientation.Horizontal,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Spacing = 50
             };
 
-            yesBtn.Click += (_, __) =>
+            bool result = false;
+            var tcs = new TaskCompletionSource<bool>();
+
+            if (yesNo)
             {
-                result = true;
-                msgbox.Close();
-                _tcs.TrySetResult(true);
-            };
-            noBtn.Click += (_, __) =>
+                var noBtn = new Button
+                {
+                    Content = "НЕТ",
+                    Width = 260,
+                    Height = 90,
+                    Background = new SolidColorBrush(Color.Parse("#2C3E50")),
+                    Foreground = new SolidColorBrush(Color.Parse("#58D68D")),
+                    FontSize = 28,
+                    FontWeight = FontWeight.Bold,
+                    CornerRadius = new CornerRadius(45)
+                };
+
+                var yesBtn = new Button
+                {
+                    Content = "ДА",
+                    Width = 260,
+                    Height = 90,
+                    Background = new SolidColorBrush(Color.Parse("#58D68D")),
+                    Foreground = new SolidColorBrush(Color.Parse("#0A0E17")),
+                    FontSize = 28,
+                    FontWeight = FontWeight.Bold,
+                    CornerRadius = new CornerRadius(45)
+                };
+
+                noBtn.Click += (_, __) =>
+                {
+                    result = false;
+                    msgbox.Close();
+                };
+
+                yesBtn.Click += (_, __) =>
+                {
+                    result = true;
+                    msgbox.Close();
+                };
+
+                buttonsPanel.Children.Add(noBtn);
+                buttonsPanel.Children.Add(yesBtn);
+            }
+            else
             {
-                msgbox.Close();
-                _tcs.TrySetResult(false);
+                var okBtn = new Button
+                {
+                    Content = "ОК",
+                    Width = 320,
+                    Height = 100,
+                    Background = new SolidColorBrush(Color.Parse("#58D68D")),
+                    Foreground = new SolidColorBrush(Color.Parse("#0A0E17")),
+                    FontSize = 32,
+                    FontWeight = FontWeight.Bold,
+                    CornerRadius = new CornerRadius(50)
+                };
+
+                okBtn.Click += (_, __) =>
+                {
+                    result = true;
+                    msgbox.Close();
+                };
+
+                buttonsPanel.Children.Add(okBtn);
+            }
+
+            stack.Children.Add(buttonsPanel);
+            border.Child = stack;
+            msgbox.Content = border;
+
+            msgbox.Closed += (_, __) =>
+            {
+                if (!tcs.Task.IsCompleted)
+                    tcs.SetResult(result);
             };
 
-            buttonsPanel.Children.Add(yesBtn);
-            buttonsPanel.Children.Add(noBtn);
+            await msgbox.ShowDialog(parent);
+            return await tcs.Task;
         }
-        else
-        {
-            var okBtn = new Button
-            {
-                Content = "ОК",
-                Width = 80,
-                Background = new SolidColorBrush(Color.Parse("#D23830")),
-                Foreground = new SolidColorBrush(Color.Parse("#FFE4A3")),
-                FontWeight = FontWeight.SemiBold,
-                CornerRadius = new CornerRadius(6)
-            };
-            okBtn.Click += (_, __) =>
-            {
-                msgbox.Close();
-                _tcs.TrySetResult(true);
-            };
-            buttonsPanel.Children.Add(okBtn);
-        }
-
-        stack.Children.Add(buttonsPanel);
-        msgbox.Content = stack;
-
-        msgbox.Closed += (_, __) =>
-        {
-            if (!_tcs.Task.IsCompleted)
-                _tcs.TrySetResult(result);
-        };
-
-        await msgbox.ShowDialog(parent);
-        return await _tcs.Task;
     }
 }

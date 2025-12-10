@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\biche\\RiderProjects\\cafe\\MyApp.csproj": {}
+    "C:\\Users\\ADMIN\\RiderProjects\\cafesystemfinal\\MyApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\biche\\RiderProjects\\cafe\\MyApp.csproj": {
+    "C:\\Users\\ADMIN\\RiderProjects\\cafesystemfinal\\MyApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\biche\\RiderProjects\\cafe\\MyApp.csproj",
+        "projectUniqueName": "C:\\Users\\ADMIN\\RiderProjects\\cafesystemfinal\\MyApp.csproj",
         "projectName": "MyApp",
-        "projectPath": "C:\\Users\\biche\\RiderProjects\\cafe\\MyApp.csproj",
-        "packagesPath": "C:\\Users\\biche\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\biche\\RiderProjects\\cafe\\obj\\",
+        "projectPath": "C:\\Users\\ADMIN\\RiderProjects\\cafesystemfinal\\MyApp.csproj",
+        "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ADMIN\\RiderProjects\\cafesystemfinal\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\biche\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -32,13 +32,7 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "9.0.300"
+        }
       },
       "frameworks": {
         "net8.0": {
@@ -110,30 +104,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.21, 8.0.21]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[8.0.21, 8.0.21]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.21, 8.0.21]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.21, 8.0.21]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Users\\ADMIN\\.dotnet\\sdk\\8.0.100/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

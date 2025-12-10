@@ -5,164 +5,256 @@
         xmlns:conv="clr-namespace:MyApp.Converters"
         x:Class="MyApp.Views.WaiterWindow"
         Title="Официант"
-        Width="950" Height="700"
-        Background="#FFE4A3">
+        Width="1400"
+        Height="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0E17">
 
     <Window.Resources>
         <conv:InverseBoolConverter x:Key="InverseBoolConverter"/>
         <views:StatusToBrushConverter x:Key="StatusToBrushConverter"/>
     </Window.Resources>
 
-    <StackPanel Margin="20">
-        <TextBlock Text="Работа официанта" 
-                   FontSize="24" 
-                   FontWeight="Bold" 
-                   HorizontalAlignment="Center" 
-                   Margin="0,0,0,12"
-                   Foreground="#6B0403"/>
+    <Grid Margin="50">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <!-- Панель контроля смены и кнопки -->
-        <Grid ColumnDefinitions="*,*,*,auto" Margin="0,0,0,12">
-            <Button x:Name="CreateOrderBtn" 
-                    Content="Создать заказ" 
-                    Click="CreateOrder_Click" 
-                    Background="#D23830" 
-                    Foreground="#FFE4A3"
-                    Height="44"
-                    CornerRadius="8"
-                    BorderBrush="#D23830"
-                    BorderThickness="2"
-                    Margin="5"
-                    FontWeight="SemiBold"/>
-            <Button x:Name="PayOrderBtn" 
-                    Content="Оплата" 
-                    Grid.Column="1" 
-                    Click="PayOrder_Click" 
-                    Background="#D23830" 
-                    Foreground="#FFE4A3"
-                    Height="44"
-                    CornerRadius="8"
-                    BorderBrush="#D23830"
-                    BorderThickness="2"
-                    Margin="5"
-                    FontWeight="SemiBold"/>
-            <Button Content="Отчёт по смене" 
-                    Grid.Column="2" 
-                    Click="OpenShiftReport_Click" 
-                    Background="#D23830" 
-                    Foreground="#FFE4A3"
-                    Height="44"
-                    CornerRadius="8"
-                    BorderBrush="#D23830"
-                    BorderThickness="2"
-                    Margin="5"
-                    FontWeight="SemiBold"/>
-            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock x:Name="ShiftInfoText" 
-                           VerticalAlignment="Center" 
-                           FontWeight="SemiBold" 
-                           Margin="0,0,8,0"
-                           Foreground="#35523E"/>
-                <Button x:Name="ToggleShiftBtn" 
-                        Content="Открыть смену" 
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0"
+                   Text="РАБОТА ОФИЦИАНТА"
+                   FontSize="56"
+                   FontWeight="ExtraBold"
+                   Foreground="#58D68D"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,50"/>
+
+        <!-- Кнопки управления -->
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="30"
+                    Margin="0,0,0,60">
+
+            <Button x:Name="CreateOrderBtn"
+                    Content="СОЗДАТЬ ЗАКАЗ"
+                    Click="CreateOrder_Click"
+                    Background="#58D68D"
+                    Foreground="#0A0E17"
+                    FontSize="26"
+                    FontWeight="Bold"
+                    Height="90"
+                    Width="320"
+                    CornerRadius="45"/>
+
+            <Button x:Name="PayOrderBtn"
+                    Content="ОПЛАТА"
+                    Click="PayOrder_Click"
+                    Background="#2C3E50"
+                    Foreground="#58D68D"
+                    FontSize="26"
+                    FontWeight="Bold"
+                    Height="90"
+                    Width="280"
+                    CornerRadius="45"/>
+
+            <Button Content="ОТЧЁТ ПО СМЕНЕ"
+                    Click="OpenShiftReport_Click"
+                    Background="#2C3E50"
+                    Foreground="#58D68D"
+                    FontSize="26"
+                    FontWeight="Bold"
+                    Height="90"
+                    Width="320"
+                    CornerRadius="45"/>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="25">
+                <TextBlock x:Name="ShiftInfoText"
+                           FontSize="26"
+                           FontWeight="SemiBold"
+                           Foreground="#58D68D"/>
+                <Button x:Name="ToggleShiftBtn"
+                        Content="ОТКРЫТЬ СМЕНУ"
                         Click="ToggleShift_Click"
-                        Background="#FFE4A3"
-                        Foreground="#6B0403"
-                        Height="38"
-                        CornerRadius="6"
-                        BorderBrush="#D23830"
-                        BorderThickness="2"/>
+                        Background="#58D68D"
+                        Foreground="#0A0E17"
+                        FontSize="22"
+                        FontWeight="Bold"
+                        Height="85"
+                        Width="220"
+                        CornerRadius="42"/>
             </StackPanel>
-        </Grid>
+        </StackPanel>
 
-        <!-- Назначенные столики -->
-        <Border Background="#6B0403" 
-                CornerRadius="12" 
-                Padding="16" 
-                Margin="0,8,0,12" 
-                BorderBrush="#D23830" 
-                BorderThickness="2">
-            <StackPanel>
-                <TextBlock Text="Мои столики:" 
-                           FontWeight="Bold" 
-                           Foreground="#FFE4A3" 
-                           Margin="0,0,0,12"/>
-                <ItemsControl x:Name="AssignedTablesItemsControl">
+        <!-- МОИ СТОЛИКИ -->
+        <Border Grid.Row="2"
+                Background="#12171F"
+                CornerRadius="40"
+                Padding="40"
+                Margin="0,0,0,50"
+                BorderBrush="#58D68D"
+                BorderThickness="4">
+
+            <StackPanel Spacing="25">
+                <TextBlock Text="МОИ СТОЛИКИ"
+                           FontSize="32"
+                           FontWeight="ExtraBold"
+                           Foreground="#58D68D"/>
+
+                <ItemsControl x:Name="AssignedTablesItemsControl"
+                              HorizontalAlignment="Center">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <WrapPanel Orientation="Horizontal"/>
+                            <WrapPanel HorizontalAlignment="Center"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Background="#D23830" 
-                                    CornerRadius="20" 
-                                    Padding="12,8" 
-                                    Margin="0,0,8,0"
-                                    BorderBrush="#FFE4A3"
-                                    BorderThickness="1">
-                                <TextBlock Text="{Binding}" Foreground="#FFE4A3" FontWeight="Bold"/>
+                            <Border Background="#58D68D"
+                                    CornerRadius="35"
+                                    Padding="40,25"
+                                    Margin="15">
+                                <TextBlock Text="{Binding}"
+                                           FontSize="36"
+                                           FontWeight="ExtraBold"
+                                           Foreground="#0A0E17"/>
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock x:Name="NoTablesText" 
-                           Text="На вас не назначены столики" 
-                           FontStyle="Italic" 
-                           Foreground="#FFE4A3" 
+
+                <TextBlock x:Name="NoTablesText"
+                           Text="На вас не назначены столики"
+                           FontSize="32"
+                           Foreground="#666666"
+                           HorizontalAlignment="Center"
                            IsVisible="{Binding Items.Count, ElementName=AssignedTablesItemsControl, Converter={StaticResource InverseBoolConverter}}"/>
             </StackPanel>
         </Border>
 
         <!-- СПИСОК ЗАКАЗОВ -->
-        <ListBox x:Name="OrdersListBox" 
-                 Height="450" 
-                 Margin="0,12,0,0"
-                 DoubleTapped="OrdersListBox_DoubleTapped"
-                 Background="#FFE4A3"
-                 BorderBrush="#D23830"
-                 BorderThickness="2"
-                 CornerRadius="12"
-                 Padding="12">
-            <ListBox.ItemTemplate>
-                <DataTemplate DataType="{x:Type models:Order}">
-                    <Border Background="#35523E" 
-                            CornerRadius="12" 
-                            Padding="16" 
-                            Margin="6" 
-                            BorderBrush="#D23830" 
-                            BorderThickness="2">
-                        <Grid ColumnDefinitions="64,100,*,140,110">
-                            <TextBlock Grid.Column="0" 
-                                       Text="{Binding Id, StringFormat=№{0}}" 
-                                       FontWeight="Bold" 
-                                       Foreground="#D23830"/>
-                            <TextBlock Grid.Column="1" 
-                                       Text="{Binding TableNumber, StringFormat=Стол {0}}" 
-                                       Foreground="#FFE4A3"/>
-                            <TextBlock Grid.Column="2" 
-                                       Text="{Binding Items}" 
-                                       TextTrimming="CharacterEllipsis"
-                                       Foreground="#FFE4A3"/>
-                            <TextBlock Grid.Column="3" 
-                                       Text="{Binding TotalAmount, StringFormat={}{0:C}}" 
-                                       FontWeight="SemiBold" 
-                                       Foreground="#D23830"/>
-                            <TextBlock Grid.Column="4" 
-                                       Text="{Binding Status}" 
-                                       FontWeight="Bold" 
-                                       Foreground="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"/>
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <Border Grid.Row="3"
+                Background="#12171F"
+                CornerRadius="40"
+                Padding="50"
+                BorderBrush="#58D68D"
+                BorderThickness="4">
 
-        <TextBlock Text="Заказов пока нет. Нажмите «Создать заказ»" 
-                   FontSize="20" 
-                   Foreground="#35523E" 
-                   HorizontalAlignment="Center" 
-                   VerticalAlignment="Center"
-                   IsVisible="{Binding Items.Count, ElementName=OrdersListBox, Converter={StaticResource InverseBoolConverter}}"/>
-    </StackPanel>
+            <Grid>
+                <!-- Пустое состояние -->
+                <Border Background="#0F141Aee"
+                        CornerRadius="40"
+                        Padding="80"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsVisible="{Binding Items.Count, ElementName=OrdersListBox, Converter={StaticResource InverseBoolConverter}}"
+                        ZIndex="10">
+
+                    <StackPanel Spacing="50">
+                        <StackPanel Spacing="25" HorizontalAlignment="Center">
+                            <TextBlock Text="Заказов пока нет"
+                                       FontSize="56"
+                                       FontWeight="ExtraBold"
+                                       Foreground="#777777"/>
+                            <TextBlock Text="Нажмите кнопку ниже, чтобы создать первый заказ"
+                                       FontSize="28"
+                                       Foreground="#555555"/>
+                        </StackPanel>
+
+                        <Button Content="СОЗДАТЬ ЗАКАЗ"
+                                Click="CreateOrder_Click"
+                                Background="#58D68D"
+                                Foreground="#0A0E17"
+                                FontSize="32"
+                                FontWeight="Bold"
+                                Height="110"
+                                Width="420"
+                                CornerRadius="55"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Список заказов -->
+                <ScrollViewer ZIndex="1">
+                    <ListBox x:Name="OrdersListBox"
+                             DoubleTapped="OrdersListBox_DoubleTapped"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Margin="0,10,0,0">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="models:Order">
+                                <!-- Главная карточка заказа -->
+                                <Border Background="#1A2233"
+                                        CornerRadius="36"
+                                        Padding="40"
+                                        Margin="0,0,0,35"
+                                        BorderBrush="#58D68D"
+                                        BorderThickness="4"
+                                        Cursor="Hand">
+
+                                    <!-- Всё внутри карточки — в Grid, чтобы статус был сверху -->
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Статус в правом верхнем углу -->
+                                        <Border Grid.Row="0"
+                                                Background="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"
+                                                CornerRadius="28"
+                                                Padding="35,18"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                Margin="20">
+                                            <TextBlock Text="{Binding Status}"
+                                                       FontSize="22"
+                                                       FontWeight="Bold"
+                                                       Foreground="White"/>
+                                        </Border>
+
+                                        <!-- Основное содержимое -->
+                                        <StackPanel Grid.Row="1" Spacing="20">
+                                            <!-- № + Стол -->
+                                            <StackPanel Orientation="Horizontal" Spacing="50">
+                                                <TextBlock Text="{Binding Id, StringFormat='№{0}'}"
+                                                           FontSize="42"
+                                                           FontWeight="ExtraBold"
+                                                           Foreground="#58D68D"/>
+                                                <TextBlock Text="{Binding TableNumber, StringFormat='Стол {0}'}"
+                                                           FontSize="42"
+                                                           FontWeight="Bold"
+                                                           Foreground="White"/>
+                                            </StackPanel>
+
+                                            <!-- Состав заказа -->
+                                            <Border Background="#0F141A"
+                                                    CornerRadius="28"
+                                                    Padding="30">
+                                                <TextBlock Text="{Binding Items}"
+                                                           FontSize="26"
+                                                           Foreground="#E8E8E8"
+                                                           TextWrapping="Wrap"
+                                                           LineHeight="38"/>
+                                            </Border>
+
+                                            <!-- Сумма -->
+                                            <TextBlock Text="{Binding TotalAmount, StringFormat=C}"
+                                                       FontSize="44"
+                                                       FontWeight="ExtraBold"
+                                                       Foreground="#58D68D"
+                                                       HorizontalAlignment="Right"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
 </Window>

@@ -14,6 +14,7 @@ namespace MyApp.Views
         }
 
         public GlobalShift Shift => _shift;
+
         public int Id => _shift.Id;
         public string Name => _shift.Name;
         public DateTime Date => _shift.Date;
@@ -23,14 +24,13 @@ namespace MyApp.Views
         {
             get
             {
-                if (EmployeeCount == 0)
-                    return "❌ Нет сотрудников";
-                else if (EmployeeCount < 4)
-                    return $"⚠️ Неполный штат ({EmployeeCount}/4)";
-                else if (EmployeeCount <= 7)
-                    return $"✅ Укомплектована ({EmployeeCount}/7)";
-                else
-                    return "❌ Переполнена";
+                return EmployeeCount switch
+                {
+                    0 => "Нет сотрудников",
+                    < 4 => $"Неполный штат ({EmployeeCount}/7)",
+                    <= 7 => $"Укомплектована ({EmployeeCount}/7)",
+                    _ => "Переполнена"
+                };
             }
         }
 
@@ -38,14 +38,13 @@ namespace MyApp.Views
         {
             get
             {
-                if (EmployeeCount == 0)
-                    return Brushes.Red;
-                else if (EmployeeCount < 4)
-                    return Brushes.Orange;
-                else if (EmployeeCount <= 7)
-                    return Brushes.Green;
-                else
-                    return Brushes.Red;
+                return EmployeeCount switch
+                {
+                    0 => Brushes.Red,
+                    < 4 => Brushes.Orange,
+                    <= 7 => Brushes.LimeGreen,
+                    _ => Brushes.Red
+                };
             }
         }
     }

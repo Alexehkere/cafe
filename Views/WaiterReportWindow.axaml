@@ -2,41 +2,101 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="MyApp.Views.WaiterReportWindow"
         Title="Отчёт официанта"
-        Width="640" Height="520"
-        Background="#FFE4A3">
+        Width="900"
+        Height="820"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#0A0E17">
 
-    <StackPanel Margin="16" Spacing="12">
-        <TextBlock x:Name="TitleText" 
-                   FontSize="20" 
-                   FontWeight="Bold" 
-                   HorizontalAlignment="Center"
-                   Foreground="#6B0403"/>
-        
-        <TextBlock x:Name="ShiftInfoText" 
-                   HorizontalAlignment="Center"
-                   Foreground="#35523E"
-                   FontSize="14"/>
-        
-        <Border Background="#35523E"
-                CornerRadius="12"
-                Padding="16"
-                BorderBrush="#D23830"
-                BorderThickness="2">
-            <ScrollViewer>
-                <StackPanel x:Name="ContentPanel" Spacing="8" />
-            </ScrollViewer>
-        </Border>
-        
-        <Button Content="Закрыть" 
-                HorizontalAlignment="Right" 
-                Click="Close_Click"
-                Background="#FFE4A3"
-                Foreground="#6B0403"
-                BorderBrush="#D23830"
-                BorderThickness="2"
-                CornerRadius="8"
-                Height="44"
-                Width="120"
-                FontWeight="SemiBold"/>
-    </StackPanel>
+    <Border Margin="50"
+            Background="#12171F"
+            CornerRadius="40"
+            Padding="50"
+            BorderBrush="#58D68D"
+            BorderThickness="4">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <TextBlock Grid.Row="0"
+                       x:Name="TitleText"
+                       FontSize="52"
+                       FontWeight="ExtraBold"
+                       Foreground="#58D68D"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,30"
+                       Text="ОТЧЁТ ОФИЦИАНТА"/>
+
+            <!-- Инфо о смене -->
+            <TextBlock Grid.Row="1"
+                       x:Name="ShiftInfoText"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,40"/>
+
+            <!-- Основной контент — теперь с фиксированной высотой и прокруткой -->
+            <Border Grid.Row="2"
+                    Background="#0F141A"
+                    CornerRadius="35"
+                    Padding="40"
+                    Margin="0,0,0,40">
+
+                <ScrollViewer>
+                    <StackPanel x:Name="ContentPanel"
+                                Spacing="22">
+
+                        <!-- Все TextBlock внутри будут белыми и читаемыми -->
+                        <StackPanel.Styles>
+                            <Style Selector="TextBlock">
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontSize" Value="26"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Style>
+                            <Style Selector="TextBlock.Bold">
+                                <Setter Property="FontWeight" Value="ExtraBold"/>
+                                <Setter Property="FontSize" Value="34"/>
+                                <Setter Property="Foreground" Value="#58D68D"/>
+                            </Style>
+                            <Style Selector="TextBlock.Order">
+                                <Setter Property="FontSize" Value="24"/>
+                                <Setter Property="Foreground" Value="#AAAAAA"/>
+                                <Setter Property="Margin" Value="0,10"/>
+                            </Style>
+                        </StackPanel.Styles>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- КНОПКА ЗАКРЫТЬ — ВСЕГДА ВИДНА, ВНИЗУ, ПО ЦЕНТРУ -->
+            <Button Grid.Row="3"
+                    Content="ЗАКРЫТЬ"
+                    Click="Close_Click"
+                    Background="#58D68D"
+                    Foreground="#0A0E17"
+                    FontSize="32"
+                    FontWeight="Bold"
+                    Height="100"
+                    Width="380"
+                    CornerRadius="50"
+                    HorizontalAlignment="Center"
+                    Cursor="Hand">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover">
+                        <Setter Property="Background" Value="#66E2A3"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+
+        </Grid>
+    </Border>
 </Window>

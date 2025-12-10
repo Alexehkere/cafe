@@ -15,41 +15,39 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = MyApp
-build_property.ProjectDir = C:\Users\biche\RiderProjects\cafe\
+build_property.ProjectDir = C:\Users\ADMIN\RiderProjects\cafesystemfinal\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
-build_property.EffectiveAnalysisLevelStyle = 8.0
-build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/biche/RiderProjects/cafe/App.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/AdminWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/AdminWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/ConfirmationDialogWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/ConfirmationDialogWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/CookWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/CookWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/EmployeeCardWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/EmployeeCardWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/LoginWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/LoginWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/OrderCardWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/OrderCardWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/OrderEditWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/OrderEditWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/OrderSimpleEditWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/OrderSimpleEditWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/WaiterReportWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/WaiterReportWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/biche/RiderProjects/cafe/Views/WaiterWindow.axaml]
+[C:/Users/ADMIN/RiderProjects/cafesystemfinal/Views/WaiterWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

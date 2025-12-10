@@ -2,257 +2,216 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="MyApp.Views.EmployeeCardWindow"
         Title="Карточка сотрудника"
-        WindowState="Maximized"
+        Width="900"
+        Height="1000"
         WindowStartupLocation="CenterOwner"
-        Background="#FFE4A3">
+        CanResize="False"
+        Background="#0A0E17">
 
-    <!-- Стили внутри окна -->
-    <Window.Styles>
+    <Border Margin="50"
+            Background="#12171F"
+            CornerRadius="40"
+            Padding="50"
+            BorderBrush="#58D68D"
+            BorderThickness="4">
 
-        <!-- Hover без изменения цвета -->
-        <Style Selector="Button:pointerover">
-            <Setter Property="Background"
-                    Value="{Binding Background, RelativeSource={RelativeSource Self}}"/>
-            <Setter Property="Opacity" Value="1"/>
-        </Style>
+        <ScrollViewer>
+            <StackPanel Spacing="40">
 
-        <!-- Нажатие — легкое затемнение -->
-        <Style Selector="Button:pressed">
-            <Setter Property="Opacity" Value="0.95"/>
-        </Style>
+                <!-- Заголовок -->
+                <TextBlock x:Name="WindowTitleText"
+                           Text="НОВАЯ КАРТОЧКА СОТРУДНИКА"
+                           FontSize="48"
+                           FontWeight="ExtraBold"
+                           Foreground="#58D68D"
+                           HorizontalAlignment="Center"/>
 
-    </Window.Styles>
+                <!-- ОСНОВНАЯ ИНФОРМАЦИЯ -->
+                <StackPanel Spacing="25">
+                    <TextBlock Text="ОСНОВНАЯ ИНФОРМАЦИЯ"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="#58D68D"/>
 
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Полное имя" Foreground="#AAAAAA" FontSize="18"/>
+                        <TextBox x:Name="FullNameTextBox"
+                                 Height="70"
+                                 FontSize="24"
+                                 Padding="25,0"
+                                 Background="#1A2233"
+                                 Foreground="White"
+                                 BorderBrush="#58D68D"
+                                 BorderThickness="2"
+                                 CornerRadius="24"
+                                 Watermark="Иванов Иван Иванович"/>
+                    </StackPanel>
 
-        <!-- Заголовок -->
-        <TextBlock Grid.Row="0" x:Name="WindowTitleText"
-                   FontSize="22" FontWeight="Bold"
-                   HorizontalAlignment="Center"
-                   Margin="0 0 0 15"
-                   Foreground="#6B0403"/>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Логин" Foreground="#AAAAAA" FontSize="18"/>
+                        <TextBox x:Name="UsernameTextBox"
+                                 Height="70"
+                                 FontSize="24"
+                                 Padding="25,0"
+                                 Background="#1A2233"
+                                 Foreground="White"
+                                 BorderBrush="#58D68D"
+                                 BorderThickness="2"
+                                 CornerRadius="24"
+                                 Watermark="ivanov"/>
+                    </StackPanel>
 
-        <!-- Основная информация -->
-        <TextBlock Grid.Row="1"
-                   Text="Основная информация"
-                   FontWeight="SemiBold"
-                   FontSize="16"
-                   Foreground="#35523E"
-                   Margin="0 0 0 10"/>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Пароль" Foreground="#AAAAAA" FontSize="18"/>
+                        <TextBox x:Name="PasswordTextBox"
+                                 Height="70"
+                                 FontSize="24"
+                                 Padding="25,0"
+                                 Background="#1A2233"
+                                 Foreground="White"
+                                 BorderBrush="#58D68D"
+                                 BorderThickness="2"
+                                 CornerRadius="24"
+                                 PasswordChar="●"
+                                 Watermark="••••••••"/>
+                    </StackPanel>
 
-        <!-- Full name -->
-        <StackPanel Grid.Row="2" Spacing="4" Margin="0 0 0 12">
-            <TextBlock Text="Полное имя:" FontWeight="SemiBold" FontSize="14" Foreground="#35523E"/>
-            <TextBox x:Name="FullNameTextBox" Height="40" Padding="12,0"
-                     Background="#FFF8DC" BorderBrush="#D23830" BorderThickness="1"
-                     CornerRadius="8" VerticalContentAlignment="Center"
-                     Watermark="Введите ФИО сотрудника"
-                     Foreground="#6B0403"/>
-        </StackPanel>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Должность" Foreground="#AAAAAA" FontSize="18"/>
+                        <ComboBox x:Name="RoleComboBox"
+                                  Height="70"
+                                  FontSize="24"
+                                  Padding="25,0"
+                                  Background="#1A2233"
+                                  Foreground="White"
+                                  BorderBrush="#58D68D"
+                                  BorderThickness="2"
+                                  CornerRadius="24"/>
+                    </StackPanel>
+                </StackPanel>
 
-        <!-- Username -->
-        <StackPanel Grid.Row="3" Spacing="4" Margin="0 0 0 12">
-            <TextBlock Text="Логин:" FontWeight="SemiBold" FontSize="14" Foreground="#35523E"/>
-            <TextBox x:Name="UsernameTextBox" Height="40" Padding="12,0"
-                     Background="#FFF8DC" BorderBrush="#D23830" BorderThickness="1"
-                     CornerRadius="8" VerticalContentAlignment="Center"
-                     Watermark="Введите логин для входа"
-                     Foreground="#6B0403"/>
-        </StackPanel>
+                <!-- ДОКУМЕНТЫ -->
+                <StackPanel Spacing="30">
+                    <TextBlock Text="ДОКУМЕНТЫ"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="#58D68D"/>
 
-        <!-- Password -->
-        <StackPanel Grid.Row="4" Spacing="4" Margin="0 0 0 12">
-            <TextBlock Text="Пароль:" FontWeight="SemiBold" FontSize="14" Foreground="#35523E"/>
-            <TextBox x:Name="PasswordTextBox" Height="40" Padding="12,0"
-                     Background="#FFF8DC" BorderBrush="#D23830" BorderThickness="1"
-                     CornerRadius="8" VerticalContentAlignment="Center"
-                     PasswordChar="•"
-                     Watermark="Введите пароль"
-                     Foreground="#6B0403"/>
-        </StackPanel>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="50">
+                        <!-- ФОТО -->
+                        <StackPanel Grid.Column="0" Spacing="15" HorizontalAlignment="Center">
+                            <Border x:Name="PhotoDropBorder"
+                                    Width="220" Height="220"
+                                    Background="#1A2233"
+                                    CornerRadius="35"
+                                    BorderBrush="#58D68D"
+                                    BorderThickness="3"
+                                    Cursor="Hand"
+                                    DragDrop.AllowDrop="True">
+                                <TextBlock x:Name="PhotoTextBlock"
+                                           Text="ПЕРЕТАЩИТЕ&#10;ФОТО СЮДА"
+                                           FontSize="20"
+                                           Foreground="#666666"
+                                           TextAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
 
-        <!-- Role -->
-        <StackPanel Grid.Row="5" Spacing="4" Margin="0 0 0 25">
-            <TextBlock Text="Должность:" FontWeight="SemiBold" FontSize="14" Foreground="#35523E"/>
-            <ComboBox x:Name="RoleComboBox" Height="40" Padding="10,0"
-                      Background="#FFF8DC" BorderBrush="#D23830" BorderThickness="1"
-                      CornerRadius="8"
-                      Foreground="#6B0403"/>
-        </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+                                <Button Content="ВЫБРАТЬ ФОТО" Click="AddPhoto_Click"
+                                        Background="#58D68D" Foreground="#0D1117" FontSize="18" Height="60" CornerRadius="30" Padding="30,0"/>
+                                <Button x:Name="ViewPhotoButton" Content="СМОТРЕТЬ" Click="ViewPhoto_Click"
+                                        Background="#2C3E50" Foreground="#58D68D" FontSize="18" Height="60" CornerRadius="30" IsVisible="False"/>
+                                <Button x:Name="RemovePhotoButton" Content="УДАЛИТЬ" Click="RemovePhoto_Click"
+                                        Background="#FF4444" Foreground="White" FontSize="18" Height="60" CornerRadius="30" IsVisible="False"/>
+                            </StackPanel>
+                        </StackPanel>
 
-        <!-- Документы -->
-        <TextBlock Grid.Row="6"
-                   Text="Документы"
-                   FontWeight="SemiBold"
-                   FontSize="16"
-                   Foreground="#35523E"
-                   Margin="0 0 0 10"/>
+                        <!-- ДОГОВОР -->
+                        <StackPanel Grid.Column="1" Spacing="15" HorizontalAlignment="Center">
+                            <Border x:Name="ContractDropBorder"
+                                    Width="220" Height="220"
+                                    Background="#1A2233"
+                                    CornerRadius="35"
+                                    BorderBrush="#58D68D"
+                                    BorderThickness="3"
+                                    Cursor="Hand"
+                                    DragDrop.AllowDrop="True">
+                                <TextBlock x:Name="ContractTextBlock"
+                                           Text="ПЕРЕТАЩИТЕ&#10;ДОГОВОР СЮДА"
+                                           FontSize="20"
+                                           Foreground="#666666"
+                                           TextAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
 
-        <!-- Photo -->
-        <StackPanel Grid.Row="7" Orientation="Horizontal" Spacing="15" Margin="0 5 0 15">
-            <Border x:Name="PhotoDropBorder"
-                    Width="130" Height="130"
-                    Background="#FFE4A3"
-                    BorderBrush="#D23830"
-                    BorderThickness="2"
-                    CornerRadius="12"
-                    Cursor="Hand"
-                    DragDrop.AllowDrop="True">
-                <TextBlock x:Name="PhotoTextBlock"
-                           Text="Перетащите&#x0a;фото сюда"
+                            <!-- Кнопки перенесены в WrapPanel — теперь ничего не перекрывает и не у края -->
+                            <WrapPanel HorizontalAlignment="Center" Margin="0,10,0,0">
+                                <Button Content="ВЫБРАТЬ ДОГОВОР" Click="AddContract_Click"
+                                        Background="#58D68D" Foreground="#0D1117" FontSize="18" Height="60" CornerRadius="30" Margin="5"/>
+                                <Button x:Name="DownloadContractButton" Content="СКАЧАТЬ" Click="DownloadContract_Click"
+                                        Background="#9C27B0" Foreground="White" FontSize="18" Height="60" CornerRadius="30" Margin="5" IsVisible="False"/>
+                                <Button x:Name="RemoveContractButton" Content="УДАЛИТЬ" Click="RemoveContract_Click"
+                                        Background="#FF4444" Foreground="White" FontSize="18" Height="60" CornerRadius="30" Margin="5" IsVisible="False"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <!-- ОШИБКИ -->
+                <TextBlock x:Name="ErrorTextBlock"
+                           Foreground="#FF6B6B"
+                           FontSize="22"
+                           FontWeight="Bold"
                            TextWrapping="Wrap"
                            TextAlignment="Center"
-                           VerticalAlignment="Center"
-                           HorizontalAlignment="Center"
-                           Margin="10"
-                           Foreground="#6B0403"/>
-            </Border>
+                           Margin="0,20,0,0"/>
 
-            <StackPanel VerticalAlignment="Center" Spacing="8">
+                <!-- КНОПКИ СОХРАНЕНИЯ -->
+                <Grid HorizontalAlignment="Center" Margin="0,60,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                <!-- Select photo -->
-                <Button Content="Выбрать фото"
-                        Click="AddPhoto_Click"
-                        Width="130" Height="38"
-                        Background="#D23830"
-                        Foreground="#FFF8DC"
-                        FontWeight="SemiBold"
-                        CornerRadius="8"/>
+                    <Button Grid.Column="0"
+                            Content="ОТМЕНА"
+                            Click="Cancel_Click"
+                            Background="#2C3E50"
+                            Foreground="#58D68D"
+                            FontSize="26"
+                            FontWeight="Bold"
+                            Height="90"
+                            Width="300"
+                            CornerRadius="45"
+                            Cursor="Hand">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#3E5066"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
 
-                <!-- View photo -->
-                <Button x:Name="ViewPhotoButton"
-                        Content="Просмотреть фото"
-                        Click="ViewPhoto_Click"
-                        Width="130" Height="38"
-                        Background="#FFE4A3"
-                        Foreground="#6B0403"
-                        FontWeight="SemiBold"
-                        CornerRadius="8"
-                        IsVisible="False"/>
+                    <Button Grid.Column="2"
+                            Content="СОХРАНИТЬ"
+                            Click="Save_Click"
+                            Background="#58D68D"
+                            Foreground="#0A0E17"
+                            FontSize="26"
+                            FontWeight="Bold"
+                            Height="90"
+                            Width="300"
+                            CornerRadius="45"
+                            Cursor="Hand">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#66E2A3"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </Grid>
 
-                <!-- Remove photo -->
-                <Button x:Name="RemovePhotoButton"
-                        Content="Удалить фото"
-                        Click="RemovePhoto_Click"
-                        Width="130" Height="38"
-                        Background="#f44336"
-                        Foreground="White"
-                        FontWeight="SemiBold"
-                        CornerRadius="8"
-                        IsVisible="False"/>
             </StackPanel>
-        </StackPanel>
-
-        <!-- Contract + Buttons -->
-        <Grid Grid.Row="8" Margin="0 0 0 25">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <!-- Contract -->
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="15">
-                <Border x:Name="ContractDropBorder"
-                        Width="130" Height="130"
-                        Background="#FFE4A3"
-                        BorderBrush="#D23830"
-                        BorderThickness="2"
-                        CornerRadius="12"
-                        Cursor="Hand"
-                        DragDrop.AllowDrop="True">
-                    <TextBlock x:Name="ContractTextBlock"
-                               Text="Перетащите&#x0a;договор сюда"
-                               TextWrapping="Wrap"
-                               TextAlignment="Center"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Center"
-                               Margin="10"
-                               Foreground="#6B0403"/>
-                </Border>
-
-                <StackPanel VerticalAlignment="Center" Spacing="8">
-
-                    <Button Content="Выбрать договор"
-                            Click="AddContract_Click"
-                            Width="130" Height="38"
-                            Background="#D23830"
-                            Foreground="#FFF8DC"
-                            FontWeight="SemiBold"
-                            CornerRadius="8"/>
-
-                    <!-- Download contract -->
-                    <Button x:Name="DownloadContractButton"
-                            Content="Скачать договор"
-                            Click="DownloadContract_Click"
-                            Width="130" Height="38"
-                            Background="#9C27B0"
-                            Foreground="White"
-                            FontWeight="SemiBold"
-                            CornerRadius="8"
-                            IsVisible="False"/>
-
-                    <!-- Remove contract -->
-                    <Button x:Name="RemoveContractButton"
-                            Content="Удалить договор"
-                            Click="RemoveContract_Click"
-                            Width="130" Height="38"
-                            Background="#f44336"
-                            Foreground="White"
-                            FontWeight="SemiBold"
-                            CornerRadius="8"
-                            IsVisible="False"/>
-                </StackPanel>
-            </StackPanel>
-
-            <!-- Save + Cancel -->
-            <StackPanel Grid.Column="2"
-                        Orientation="Vertical"
-                        Spacing="15"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center"
-                        Margin="20 0 0 0">
-
-                <Button Content="Сохранить"
-                        Click="Save_Click"
-                        Width="150" Height="50"
-                        Background="#4CAF50"
-                        Foreground="White"
-                        FontWeight="Bold"
-                        FontSize="16"
-                        CornerRadius="10"/>
-
-                <Button Content="Отмена"
-                        Click="Cancel_Click"
-                        Width="150" Height="50"
-                        Background="#666"
-                        Foreground="White"
-                        FontSize="16"
-                        CornerRadius="10"/>
-            </StackPanel>
-        </Grid>
-
-        <!-- Ошибки -->
-        <TextBlock Grid.Row="9" x:Name="ErrorTextBlock"
-                   Foreground="#D23830"
-                   FontWeight="Bold"
-                   TextWrapping="Wrap"
-                   TextAlignment="Center"
-                   VerticalAlignment="Top"
-                   MaxHeight="60"
-                   Margin="0 10 0 10"/>
-    </Grid>
+        </ScrollViewer>
+    </Border>
 </Window>

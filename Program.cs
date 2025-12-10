@@ -10,7 +10,7 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        // ПРАВИЛЬНО ДЛЯ ВЕРСИИ 2023.12.6
+        
         QuestPDF.Settings.License = LicenseType.Community;
 
         BuildAvaloniaApp()
