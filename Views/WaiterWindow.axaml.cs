@@ -526,7 +526,17 @@ namespace MyApp.Views
 
                 win.Close();
                 await LoadOrdersAsync();
-                await MessageBox.Show(this, $"Заказ оплачен!\nПКО №{receipt.Id}\nСпособ: {methodText}");
+
+                // Если наличные — показываем ПКО
+                if (method == "Cash")
+                {
+                    var receiptWindow = new CashReceiptWindow(receipt, _currentUser.FullName);
+                    await receiptWindow.ShowDialog(this);
+                }
+                else
+                {
+                    await MessageBox.Show(this, $"Заказ оплачен картой!\nСумма: {order.TotalAmount:C}");
+                }
             };
 
             stack.Children.Add(payBtn);

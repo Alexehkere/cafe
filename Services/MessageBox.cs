@@ -19,8 +19,8 @@ namespace MyApp.Services
             var msgbox = new Window
             {
                 Title = title,
-                Width = 620,
-                Height = 360,
+                Width = 1000,
+                Height = 800,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 CanResize = false,
                 Background = new SolidColorBrush(Color.Parse("#0A0E17"))
@@ -29,29 +29,60 @@ namespace MyApp.Services
             var border = new Border
             {
                 Background = new SolidColorBrush(Color.Parse("#12171F")),
-                CornerRadius = new CornerRadius(40),
+                CornerRadius = new CornerRadius(50),
                 BorderBrush = new SolidColorBrush(Color.Parse("#58D68D")),
-                BorderThickness = new Thickness(5),
-                Padding = new Thickness(50)
+                BorderThickness = new Thickness(6),
+                Padding = new Thickness(60)
             };
 
-            var stack = new StackPanel
+            var mainStack = new StackPanel
             {
-                Spacing = 40,
+                Spacing = 50,
                 VerticalAlignment = VerticalAlignment.Center
             };
 
-            stack.Children.Add(new TextBlock
+            // Заголовок ПКО
+            mainStack.Children.Add(new TextBlock
             {
-                Text = text,
-                FontSize = 32,
-                FontWeight = FontWeight.SemiBold,
-                Foreground = Brushes.White,
-                TextWrapping = TextWrapping.Wrap,
-                TextAlignment = TextAlignment.Center,
+                Text = "ПРИХОДНО-КАССОВЫЙ ОРДЕР",
+                FontSize = 48,
+                FontWeight = FontWeight.ExtraBold,
+                Foreground = new SolidColorBrush(Color.Parse("#58D68D")),
                 HorizontalAlignment = HorizontalAlignment.Center
             });
 
+            // Основные данные — в отдельном блоке
+            var dataBorder = new Border
+            {
+                Background = new SolidColorBrush(Color.Parse("#0F141A")),
+                CornerRadius = new CornerRadius(40),
+                Padding = new Thickness(50)
+            };
+
+            var dataStack = new StackPanel { Spacing = 30 };
+
+            // Здесь будет динамический текст (ты его передаёшь через MessageBox.Show)
+            // Но для ПКО мы делаем красиво
+            var lines = text.Split('\n');
+            foreach (var line in lines)
+            {
+                var isAmount = line.Contains("₽") || line.Contains("Р");
+                var tb = new TextBlock
+                {
+                    Text = line.Trim(),
+                    FontSize = isAmount ? 56 : 36,
+                    FontWeight = isAmount ? FontWeight.ExtraBold : FontWeight.SemiBold,
+                    Foreground = isAmount ? new SolidColorBrush(Color.Parse("#58D68D")) : Brushes.White,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    TextAlignment = TextAlignment.Center
+                };
+                dataStack.Children.Add(tb);
+            }
+
+            dataBorder.Child = dataStack;
+            mainStack.Children.Add(dataBorder);
+
+            // Кнопки
             var buttonsPanel = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
@@ -67,38 +98,29 @@ namespace MyApp.Services
                 var noBtn = new Button
                 {
                     Content = "НЕТ",
-                    Width = 260,
-                    Height = 90,
+                    Width = 300,
+                    Height = 100,
                     Background = new SolidColorBrush(Color.Parse("#2C3E50")),
                     Foreground = new SolidColorBrush(Color.Parse("#58D68D")),
-                    FontSize = 28,
+                    FontSize = 36,
                     FontWeight = FontWeight.Bold,
-                    CornerRadius = new CornerRadius(45)
+                    CornerRadius = new CornerRadius(50)
                 };
 
                 var yesBtn = new Button
                 {
                     Content = "ДА",
-                    Width = 260,
-                    Height = 90,
+                    Width = 300,
+                    Height = 100,
                     Background = new SolidColorBrush(Color.Parse("#58D68D")),
                     Foreground = new SolidColorBrush(Color.Parse("#0A0E17")),
-                    FontSize = 28,
+                    FontSize = 36,
                     FontWeight = FontWeight.Bold,
-                    CornerRadius = new CornerRadius(45)
+                    CornerRadius = new CornerRadius(50)
                 };
 
-                noBtn.Click += (_, __) =>
-                {
-                    result = false;
-                    msgbox.Close();
-                };
-
-                yesBtn.Click += (_, __) =>
-                {
-                    result = true;
-                    msgbox.Close();
-                };
+                noBtn.Click += (_, __) => { result = false; msgbox.Close(); };
+                yesBtn.Click += (_, __) => { result = true; msgbox.Close(); };
 
                 buttonsPanel.Children.Add(noBtn);
                 buttonsPanel.Children.Add(yesBtn);
@@ -107,27 +129,23 @@ namespace MyApp.Services
             {
                 var okBtn = new Button
                 {
-                    Content = "ОК",
-                    Width = 320,
-                    Height = 100,
+                    Content = "ЗАКРЫТЬ",
+                    Width = 400,
+                    Height = 110,
                     Background = new SolidColorBrush(Color.Parse("#58D68D")),
                     Foreground = new SolidColorBrush(Color.Parse("#0A0E17")),
-                    FontSize = 32,
+                    FontSize = 40,
                     FontWeight = FontWeight.Bold,
-                    CornerRadius = new CornerRadius(50)
+                    CornerRadius = new CornerRadius(55)
                 };
 
-                okBtn.Click += (_, __) =>
-                {
-                    result = true;
-                    msgbox.Close();
-                };
+                okBtn.Click += (_, __) => { msgbox.Close(); };
 
                 buttonsPanel.Children.Add(okBtn);
             }
 
-            stack.Children.Add(buttonsPanel);
-            border.Child = stack;
+            mainStack.Children.Add(buttonsPanel);
+            border.Child = mainStack;
             msgbox.Content = border;
 
             msgbox.Closed += (_, __) =>

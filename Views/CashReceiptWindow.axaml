@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MyApp.Views.CashReceiptWindow"
+        Title="Приходно-кассовый ордер"
+        Width="1200"
+        Height="900"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#0A0E17">
+
+    <Border Margin="60"
+            Background="#12171F"
+            CornerRadius="50"
+            Padding="70"
+            BorderBrush="#58D68D"
+            BorderThickness="6">
+
+        <StackPanel Spacing="60" VerticalAlignment="Center">
+
+            <!-- Заголовок -->
+            <TextBlock Text="ПРИХОДНО-КАССОВЫЙ ОРДЕР"
+                       FontSize="52"
+                       FontWeight="ExtraBold"
+                       Foreground="#58D68D"
+                       HorizontalAlignment="Center"/>
+
+            <!-- Блок данных -->
+            <Border Background="#0F141A"
+                    CornerRadius="30"
+                    Padding="50">
+
+                <StackPanel Spacing="40">
+
+                    <TextBlock x:Name="ReceiptIdText"
+                               FontSize="48"
+                               FontWeight="Bold"
+                               Foreground="#58D68D"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="DateText"
+                               FontSize="36"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="AmountText"
+                               FontSize="72"
+                               FontWeight="ExtraBold"
+                               Foreground="#58D68D"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="MethodText"
+                               FontSize="40"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="WaiterText"
+                               FontSize="36"
+                               Foreground="#AAAAAA"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="OrderText"
+                               FontSize="36"
+                               Foreground="#AAAAAA"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Кнопка закрытия -->
+            <Button Content="ЗАКРЫТЬ"
+                    Click="Close_Click"
+                    Background="#58D68D"
+                    Foreground="#0A0E17"
+                    FontSize="40"
+                    FontWeight="Bold"
+                    Height="120"
+                    Width="500"
+                    CornerRadius="60"
+                    HorizontalAlignment="Center"/>
+
+        </StackPanel>
+    </Border>
+</Window>

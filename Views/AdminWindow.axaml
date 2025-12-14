@@ -86,55 +86,25 @@
                 </Grid>
             </TabItem>
 
-            <!-- 2. СМЕНЫ — ВСЁ КАК В СТАРОЙ ВЕРСИИ, НО В НОВОМ СТИЛЕ -->
+            <!-- 2. СМЕНЫ — КНОПКИ РЯДОМ С "СОЗДАТЬ СМЕНЫ НА 5 ДНЕЙ" -->
             <TabItem Header="Смены" FontSize="22">
                 <Border Background="#161B22" CornerRadius="35" Padding="50" Margin="20">
                     <StackPanel Spacing="40">
+                        <!-- Кнопки управления — в горизонтальном ряду слева, рядом с созданием смен -->
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Left"
+                                    Spacing="30">
+                            <Button Content="Создать смены на 5 дней"
+                                    Click="CreateShiftsForWeek_Click"
+                                    Background="#58D68D"
+                                    Foreground="#0D1117"
+                                    FontSize="26"
+                                    FontWeight="Bold"
+                                    Height="90"
+                                    Width="380"
+                                    CornerRadius="45"/>
 
-                        <Button Content="Создать смены на 5 дней"
-                                Click="CreateShiftsForWeek_Click"
-                                Background="#58D68D"
-                                Foreground="#0D1117"
-                                FontSize="26"
-                                FontWeight="Bold"
-                                Height="90"
-                                Width="380"
-                                CornerRadius="45"
-                                HorizontalAlignment="Left"/>
-
-                        <ListBox x:Name="ShiftsListBox"
-                                 Background="#0D1117"
-                                 CornerRadius="30"
-                                 Height="580"
-                                 Padding="25">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Background="#21262D"
-                                            CornerRadius="24"
-                                            Padding="30"
-                                            Margin="10">
-                                        <TextBlock Text="{Binding}"
-                                                   FontSize="28"
-                                                   Foreground="#FFFFFF"/>
-                                    </Border>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-
-                        <!-- ВСЕ 4 КНОПКИ — КАК БЫЛО В СТАРОЙ ВЕРСИИ -->
-                        <Grid HorizontalAlignment="Center">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="30"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="30"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="30"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <Button Grid.Column="0"
-                                    Content="НАЗНАЧИТЬ В СМЕНУ"
+                            <Button Content="НАЗНАЧИТЬ В СМЕНУ"
                                     Click="AssignToShift_Click"
                                     Background="#58D68D"
                                     Foreground="#0D1117"
@@ -144,8 +114,7 @@
                                     Width="320"
                                     CornerRadius="42"/>
 
-                            <Button Grid.Column="2"
-                                    Content="СОТРУДНИКИ В СМЕНЕ"
+                            <Button Content="СОТРУДНИКИ В СМЕНЕ"
                                     Click="ViewShiftEmployees_Click"
                                     Background="#2C3E50"
                                     Foreground="#58D68D"
@@ -155,8 +124,7 @@
                                     Width="320"
                                     CornerRadius="42"/>
 
-                            <Button Grid.Column="4"
-                                    Content="УДАЛИТЬ ИЗ СМЕНЫ"
+                            <Button Content="УДАЛИТЬ ИЗ СМЕНЫ"
                                     Click="RemoveFromShift_Click"
                                     Background="#2C3E50"
                                     Foreground="#FF6B6B"
@@ -166,8 +134,7 @@
                                     Width="320"
                                     CornerRadius="42"/>
 
-                            <Button Grid.Column="6"
-                                    Content="УДАЛИТЬ СМЕНУ"
+                            <Button Content="УДАЛИТЬ СМЕНУ"
                                     Click="DeleteShift_Click"
                                     Background="#FF4444"
                                     Foreground="White"
@@ -176,8 +143,31 @@
                                     Height="85"
                                     Width="320"
                                     CornerRadius="42"/>
-                        </Grid>
+                        </StackPanel>
 
+                        <ListBox x:Name="ShiftsListBox"
+                                 Background="#0D1117"
+                                 CornerRadius="30"
+                                 Height="600"
+                                 Padding="25">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type views:ShiftDisplayItem}">
+                                    <Border Background="#21262D"
+                                            CornerRadius="24"
+                                            Padding="30"
+                                            Margin="10">
+                                        <StackPanel Spacing="10">
+                                            <TextBlock Text="{Binding Name}" FontSize="28" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                                            <StackPanel Orientation="Horizontal" Spacing="20">
+                                                <TextBlock Text="{Binding Date, StringFormat='Дата: {0:dd.MM.yyyy}'}" FontSize="24" Foreground="#AAAAAA"/>
+                                                <TextBlock Text="{Binding EmployeeCount, StringFormat='Сотрудников: {0}/7'}" FontSize="24" Foreground="#AAAAAA"/>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Status}" FontSize="26" FontWeight="Bold" Foreground="{Binding StatusColor}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </StackPanel>
                 </Border>
             </TabItem>
@@ -245,8 +235,20 @@
             <TabItem Header="Заказы" FontSize="22">
                 <Border Background="#161B22" CornerRadius="35" Padding="50" Margin="20">
                     <StackPanel Spacing="35">
-                        <TextBlock Text="АКТИВНЫЕ ЗАКАЗЫ" Foreground="#58D68D" FontSize="32" FontWeight="Bold"/>
-                        <ListBox x:Name="OrdersListBox" Height="650" Background="#0D1117" CornerRadius="30" Padding="25">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="АКТИВНЫЕ ЗАКАЗЫ" Foreground="#58D68D" FontSize="32" FontWeight="Bold" VerticalAlignment="Center"/>
+
+                            <Button Grid.Column="1" Content="РЕДАКТИРОВАТЬ ЗАКАЗ" Click="EditOrder_Click"
+                                    Background="#58D68D" Foreground="#0D1117" FontSize="22" Height="80" CornerRadius="40"/>
+                        </Grid>
+
+                        <ListBox x:Name="OrdersListBox"
+                                 Height="650" Background="#0D1117" CornerRadius="30" Padding="25">
                             <ListBox.ItemTemplate>
                                 <DataTemplate DataType="{x:Type models:Order}">
                                     <Border Background="#21262D" CornerRadius="24" Padding="35" Margin="10">
@@ -263,8 +265,6 @@
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
-                        <Button Content="РЕДАКТИРОВАТЬ ЗАКАЗ" Click="EditOrder_Click"
-                                Background="#58D68D" Foreground="#0D1117" FontSize="22" Height="80" CornerRadius="40" HorizontalAlignment="Right"/>
                     </StackPanel>
                 </Border>
             </TabItem>
